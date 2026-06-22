@@ -1,34 +1,7 @@
 from pathlib import Path
-
 import config
-
 from modules.synome_setup import run_setup
-from modules.reference_finder import find_reference_files
 from modules.logger import SynomeLogger
-from modules.metadata_loader import load_metadata
-from modules.file_scanner import find_fastq_files
-from modules.planner import create_processing_plan
-from modules.sra_converter import convert_sra_to_fastq
-from modules.fastqc_runner import run_fastqc
-from modules.multiqc_runner import run_multiqc
-from modules.trimmomatic_runner import run_trimmomatic
-from modules.bowtie_build import build_bowtie2_index
-from modules.bowtie_align import run_bowtie_align
-from modules.samtools_runner import run_samtools
-from modules.stringtie_runner import run_stringtie
-from modules.sample_list_generator import generate_sample_list
-from modules.prepde_runner import run_prepde
-from modules.native_edger_runner import run_native_edger
-from modules.trinity_edger_runner import run_trinity_edger
-from modules.trinity_sample_creator import create_trinity_sample_file
-from modules.trinity_matrix_converter import convert_gene_matrix_to_tsv
-from modules.mapping_stats import generate_mapping_stats
-from modules.mapping_summary import generate_mapping_summary
-from modules.pca_plot import generate_pca_plot
-from modules.volcano_plot import generate_volcano_plot
-from modules.heatmap_plot import generate_heatmap
-from modules.ma_plot import generate_ma_plot
-from modules.html_report import generate_html_report
 
 
 # --------------------------------------------------
@@ -55,9 +28,43 @@ print(
 
 run_setup()
 
+# --------------------------------------------------
+# Modules Import
+# --------------------------------------------------
+
+from modules.reference_finder import find_reference_files
+from modules.metadata_loader import load_metadata
+from modules.file_scanner import find_fastq_files
+from modules.planner import create_processing_plan
+from modules.sra_converter import convert_sra_to_fastq
+from modules.fastqc_runner import run_fastqc
+from modules.multiqc_runner import run_multiqc
+from modules.trimmomatic_runner import run_trimmomatic
+from modules.bowtie_build import build_bowtie2_index
+from modules.bowtie_align import run_bowtie_align
+from modules.samtools_runner import run_samtools
+from modules.stringtie_runner import run_stringtie
+from modules.sample_list_generator import generate_sample_list
+from modules.prepde_runner import run_prepde
+from modules.native_edger_runner import run_native_edger
+from modules.trinity_edger_runner import run_trinity_edger
+from modules.trinity_sample_creator import create_trinity_sample_file
+from modules.trinity_matrix_converter import convert_gene_matrix_to_tsv
+from modules.mapping_stats import generate_mapping_stats
+from modules.mapping_summary import generate_mapping_summary
+from modules.pca_plot import generate_pca_plot
+from modules.volcano_plot import generate_volcano_plot
+from modules.heatmap_plot import generate_heatmap
+from modules.ma_plot import generate_ma_plot
+from modules.html_report import generate_html_report
+
 FASTA, GFF = find_reference_files(
     config.REFERENCE
 )
+
+# --------------------------------------------------
+# Reference Check
+# --------------------------------------------------
 
 print()
 
@@ -473,7 +480,7 @@ print(
     "\n========== STAGE 15 : Native edgeR ==========\n"
 )
 
-run_edger(
+run_native_edger(
     config.EDGER,
     config.COUNTS / "gene_count_matrix.csv",
     config.METADATA,

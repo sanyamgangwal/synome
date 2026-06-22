@@ -253,49 +253,27 @@ def check_python():
 
 def check_python_packages():
 
-    print()
-
-    print("=" * 60)
-
-    print("Checking Python Packages")
-
-    print("=" * 60)
+    installed_anything = False
 
     for module_name, pip_name in PYTHON_PACKAGES.items():
 
         try:
 
-            importlib.import_module(
+            importlib.import_module(module_name)
 
-                module_name
-
-            )
-
-            print(
-
-                f"✅ {module_name}"
-
-            )
+            print(f"✅ {module_name}")
 
         except ImportError:
 
-            print(
+            print(f"❌ {module_name}")
 
-                f"❌ {module_name}"
+            if ask_user(f"Install {pip_name}?"):
 
-            )
+                install_python_package(pip_name)
 
-            if ask_user(
+                installed_anything = True
 
-                f"Install {pip_name}?"
-
-            ):
-
-                install_python_package(
-
-                    pip_name
-
-                )
+    return installed_anything
 
 # ============================================================
 # CHECK JAVA
@@ -805,6 +783,8 @@ def run_setup():
     # Python
     # --------------------------------------------------------
 
+    python_packages_installed = check_python_packages()
+
     check_python()
 
     # --------------------------------------------------------
@@ -866,8 +846,6 @@ def run_setup():
     print("Project structure checked.")
 
     print("Dependencies checked.")
-
-    print("Reference directory ready.")
 
     print("Metadata template ready.")
 
