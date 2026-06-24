@@ -65,13 +65,10 @@ TOOLS = {
 # REQUIRED R PACKAGES
 # ============================================================
 
-R_PACKAGES = [
-
-    "edgeR",
-
-    "limma",
-
-]
+R_PACKAGES = {
+    "edgeR": "bioconductor-edger",
+    "limma": "bioconductor-limma",
+}
 
 
 # ============================================================
@@ -376,6 +373,10 @@ def install_r_linux():
         check=True,
     )
 
+# ============================================================
+# GET PYTHON EXECUTABLE
+# ============================================================
+
 def get_python_executable():
 
     conda_python = (
@@ -392,6 +393,46 @@ def get_python_executable():
     return sys.executable
 
 # ============================================================
+# ENSURE CONDA PYTHON
+# ============================================================
+
+def ensure_conda_python():
+
+    conda_python = (
+        Path.home()
+        / "miniconda3"
+        / "bin"
+        / "python"
+    )
+
+    if not conda_python.exists():
+        return
+
+    current_python = Path(
+        sys.executable
+    ).resolve()
+
+    target_python = conda_python.resolve()
+
+    if current_python != target_python:
+
+        info(
+            f"Switching to {target_python}"
+        )
+
+        os.execv(
+
+            str(target_python),
+
+            [
+
+                str(target_python)
+
+            ] + sys.argv
+
+        )
+
+# ============================================================
 # RESTART SYNOME
 # ============================================================
 
@@ -403,7 +444,13 @@ def restart_synome():
         f"Restarting SYNOME with {python_exe}"
     )
 
-    restart_synome()
+    os.execv(
+
+        python_exe,
+
+        [python_exe] + sys.argv
+
+    )
 
 # ============================================================
 # REBUILD AUDIT
@@ -911,13 +958,15 @@ def check_r_packages():
 
         AUDIT["r"].append(
 
-            {
+    {
 
-                "package": package
+        "name": package,
 
-            }
+        "package": R_PACKAGES[package]
 
-        )
+    }
+
+)
 
 # ============================================================
 # COUNT MISSING DEPENDENCIES
@@ -1032,7 +1081,7 @@ def print_audit_report():
 
             print(
 
-                f"• {item['package']}"
+                f"• {item['name']}"
 
             )
 
@@ -1263,9 +1312,9 @@ def install_missing_dependencies():
 
         counter += 1
 
-    # --------------------------------------------------------
-    # R Packages
-    # --------------------------------------------------------
+# --------------------------------------------------------
+# R Packages
+# --------------------------------------------------------
 
     for item in AUDIT["r"]:
 
@@ -1273,16 +1322,14 @@ def install_missing_dependencies():
 
         print(
             f"[{counter}/{total}] "
-            f"{item['package']}"
+            f"{item['name']}"
         )
 
-        install_r_package(
+        install_conda_package(
             item["package"]
         )
 
         counter += 1
-
-    return True
 
 # ============================================================
 # VERIFY INSTALLATION
@@ -1531,6 +1578,8 @@ def create_default_files():
 
 def run_setup():
 
+    ensure_conda_python()
+
     section(
         "🧬 SYNOME SETUP"
     )
@@ -1578,23 +1627,6 @@ def run_setup():
         success(
             "Installation completed."
         )
-
-        if python_packages_installed:
-
-            print()
-
-            info(
-                "Restarting SYNOME..."
-            )
-
-            os.execv(
-
-                sys.executable,
-
-                [sys.executable] + sys.argv
-
-            )
-
 
     # --------------------------------------------------------
     # Verify
