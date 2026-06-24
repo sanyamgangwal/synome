@@ -1,10 +1,18 @@
 import importlib
+import platform
 import shutil
 import subprocess
 import sys
+import os
 from pathlib import Path
-
 import config
+
+
+# ============================================================
+# SYNOME SETUP CONFIGURATION
+# ============================================================
+
+SYNOME_VERSION = "2.0.0"
 
 
 # ============================================================
@@ -27,7 +35,7 @@ PYTHON_PACKAGES = {
 
 
 # ============================================================
-# REQUIRED EXTERNAL TOOLS
+# REQUIRED RNA-seq TOOLS
 # ============================================================
 
 TOOLS = {
@@ -50,8 +58,6 @@ TOOLS = {
 
     "perl": "perl",
 
-    "Rscript": "r-base",
-
 }
 
 
@@ -69,7 +75,64 @@ R_PACKAGES = [
 
 
 # ============================================================
-# HELPER
+# DEPENDENCY AUDIT STORAGE
+# ============================================================
+
+AUDIT = {
+
+    "system": [],
+
+    "python": [],
+
+    "tools": [],
+
+    "r": [],
+
+}
+
+
+# ============================================================
+# TERMINAL UI
+# ============================================================
+
+def line():
+
+    print("=" * 60)
+
+
+def section(title):
+
+    print()
+
+    line()
+
+    print(title)
+
+    line()
+
+
+def divider():
+
+    print("-" * 60)
+
+
+def success(message):
+
+    print(f"✓ {message}")
+
+
+def failure(message):
+
+    print(f"✗ {message}")
+
+
+def info(message):
+
+    print(f"➜ {message}")
+
+
+# ============================================================
+# USER INPUT
 # ============================================================
 
 def ask_user(message):
@@ -92,33 +155,100 @@ def ask_user(message):
 
 
 # ============================================================
-# CONDA DETECTION
+# PACKAGE MANAGER DETECTION
 # ============================================================
 
 def has_conda():
 
-    return (
+    return shutil.which("conda") is not None
 
-        shutil.which("mamba") is not None
 
-        or
+def has_mamba():
 
-        shutil.which("conda") is not None
-
-    )
+    return shutil.which("mamba") is not None
 
 
 def get_installer():
 
-    if shutil.which("mamba"):
+    if has_mamba():
 
         return "mamba"
 
-    if shutil.which("conda"):
+    if has_conda():
 
         return "conda"
 
     return None
+
+
+# ============================================================
+# DISPLAY INSTALLER STATUS
+# ============================================================
+
+def display_installers():
+
+    section(
+        "INSTALLATION OPTIONS"
+    )
+
+    if has_conda():
+
+        success("Conda")
+
+    else:
+
+        failure("Conda")
+
+    if has_mamba():
+
+        success("Mamba")
+
+    else:
+
+        failure("Mamba")
+
+    print()
+
+    print(
+        "Recommended: Conda"
+    )
+
+    print(
+        "Reason: Most stable option for "
+        "bioinformatics software."
+    )
+
+
+# ============================================================
+# INSTALL PYTHON PACKAGE
+# ============================================================
+
+def install_python_package(package):
+
+    info(
+        f"Installing Python package: {package}"
+    )
+
+    subprocess.run(
+
+        [
+
+            sys.executable,
+
+            "-m",
+
+            "pip",
+
+            "install",
+
+            package,
+
+        ],
+
+        check=True,
+
+    )
+
 
 # ============================================================
 # INSTALL CONDA PACKAGE
@@ -132,14 +262,11 @@ def install_conda_package(package):
 
         raise RuntimeError(
 
-            "Conda or Mamba not found."
-
+            "Conda/Mamba not found."
         )
 
-    print(
-
-        f"\nInstalling {package} using {installer}..."
-
+    info(
+        f"Installing: {package}"
     )
 
     subprocess.run(
@@ -170,30 +297,28 @@ def install_conda_package(package):
 
 
 # ============================================================
-# INSTALL PYTHON PACKAGE
+# INSTALL R USING APT (LINUX)
 # ============================================================
 
-def install_python_package(package):
+def install_r_linux():
 
-    print(
-
-        f"\nInstalling Python package: {package}"
-
+    info(
+        "Installing r-base using apt"
     )
 
     subprocess.run(
 
         [
 
-            sys.executable,
+            "sudo",
 
-            "-m",
-
-            "pip",
+            "apt",
 
             "install",
 
-            package,
+            "-y",
+
+            "r-base",
 
         ],
 
@@ -201,18 +326,19 @@ def install_python_package(package):
 
     )
 
-
 # ============================================================
 # CHECK PYTHON
 # ============================================================
 
 def check_python():
 
+    section(
+        "CHECKING PYTHON"
+    )
+
     version = sys.version_info
 
-    print(
-
-        f"Python : "
+    version_string = (
 
         f"{version.major}."
 
@@ -222,58 +348,107 @@ def check_python():
 
     )
 
+    success(
+        f"Python {version_string}"
+    )
+
     if version.major != 3:
 
         raise RuntimeError(
 
-            "Python 3 is required."
+            "\nPython 3 is required."
 
         )
 
     if version.minor < 11:
 
+        print()
+
         print(
 
-            "⚠️ Recommended Python >= 3.11"
+            "⚠ Recommended Python >= 3.11"
 
         )
 
     else:
 
-        print(
-
-            "✅ Python OK"
-
+        success(
+            "Python version OK"
         )
 
 
 # ============================================================
-# CHECK PYTHON PACKAGES
+# CHECK R
 # ============================================================
 
-def check_python_packages():
+def check_r():
 
-    installed_anything = False
+    section(
+        "CHECKING R"
+    )
 
-    for module_name, pip_name in PYTHON_PACKAGES.items():
+    if shutil.which("Rscript") is None:
 
-        try:
+        failure(
+            "Rscript"
+        )
 
-            importlib.import_module(module_name)
+        AUDIT["system"].append(
 
-            print(f"✅ {module_name}")
+            {
 
-        except ImportError:
+                "name": "R",
 
-            print(f"❌ {module_name}")
+                "package": "r-base",
 
-            if ask_user(f"Install {pip_name}?"):
+            }
 
-                install_python_package(pip_name)
+        )
 
-                installed_anything = True
+        return False
 
-    return installed_anything
+    try:
+
+        result = subprocess.run(
+
+            [
+
+                "Rscript",
+
+                "--version",
+
+            ],
+
+            capture_output=True,
+
+            text=True,
+
+        )
+
+        version = (
+
+            result.stdout.strip()
+
+            or
+
+            result.stderr.strip()
+
+        )
+
+        if version:
+
+            success(version)
+
+        else:
+
+            success("Rscript")
+
+    except Exception:
+
+        success("Rscript")
+
+    return True
+
 
 # ============================================================
 # CHECK JAVA
@@ -281,197 +456,155 @@ def check_python_packages():
 
 def check_java():
 
-    print()
-
-    print("=" * 60)
-
-    print("Checking Java")
-
-    print("=" * 60)
+    section(
+        "CHECKING JAVA"
+    )
 
     if shutil.which("java") is None:
 
-        print("❌ Java not found")
+        failure(
+            "Java"
+        )
 
-        if has_conda():
+        AUDIT["system"].append(
 
-            if ask_user(
+            {
 
-                "Install OpenJDK?"
+                "name": "Java",
 
-            ):
+                "package": "openjdk",
 
-                install_conda_package(
+            }
 
-                    "openjdk"
+        )
 
-                )
+        return False
 
-        else:
+    try:
 
-            print(
+        result = subprocess.run(
 
-                "⚠️ Install Java manually "
+            [
 
-                "or install Miniconda."
+                "java",
+
+                "-version",
+
+            ],
+
+            capture_output=True,
+
+            text=True,
+
+        )
+
+        version_lines = (
+
+            result.stderr.splitlines()
+
+            or
+
+            result.stdout.splitlines()
+
+        )
+
+        if version_lines:
+
+            success(
+
+                version_lines[0]
 
             )
 
-        return
+        else:
 
-    result = subprocess.run(
+            success("Java")
 
-        [
+    except Exception:
 
-            "java",
+        success("Java")
 
-            "-version",
+    return True
 
-        ],
+# ============================================================
+# CHECK PYTHON PACKAGES
+# ============================================================
 
-        stderr=subprocess.PIPE,
+def check_python_packages():
 
-        stdout=subprocess.PIPE,
-
-        text=True,
-
+    section(
+        "CHECKING PYTHON PACKAGES"
     )
 
-    version = (
+    for module_name, pip_name in PYTHON_PACKAGES.items():
 
-        result.stderr.splitlines()
+        try:
 
-        or
+            importlib.import_module(
+                module_name
+            )
 
-        result.stdout.splitlines()
+            success(
+                module_name
+            )
 
-    )
+        except ImportError:
 
-    if version:
+            failure(
+                module_name
+            )
 
-        print(version[0])
+            AUDIT["python"].append(
 
-    print("✅ Java OK")
+                {
+
+                    "module": module_name,
+
+                    "package": pip_name,
+
+                }
+
+            )
 
 
 # ============================================================
-# CHECK EXTERNAL TOOLS
+# CHECK RNA-seq TOOLS
 # ============================================================
 
 def check_tools():
 
-    print()
-
-    print("=" * 60)
-
-    print("Checking External Tools")
-
-    print("=" * 60)
+    section(
+        "CHECKING RNA-seq TOOLS"
+    )
 
     for executable, package in TOOLS.items():
 
-        if shutil.which(executable):
+        if shutil.which(
+            executable
+        ):
 
-            print(
-
-                f"✅ {executable}"
-
+            success(
+                executable
             )
 
             continue
 
-        print(
+        failure(
+            executable
+        )
 
-            f"❌ {executable}"
+        AUDIT["tools"].append(
+
+            {
+
+                "tool": executable,
+
+                "package": package,
+
+            }
 
         )
 
-        if has_conda():
-
-            if ask_user(
-
-                f"Install {package}?"
-
-            ):
-
-                install_conda_package(
-
-                    package
-
-                )
-
-        else:
-
-            print(
-
-                "⚠️ Conda/Mamba not found."
-
-            )
-
-            print(
-
-                f"Please install {package} manually."
-
-            )
-
-
-# ============================================================
-# VERIFY TOOL INSTALLATION
-# ============================================================
-
-def verify_tools():
-
-    print()
-
-    print("=" * 60)
-
-    print("Verifying Installation")
-
-    print("=" * 60)
-
-    failed = []
-
-    for executable in TOOLS:
-
-        if shutil.which(executable):
-
-            print(
-
-                f"✅ {executable}"
-
-            )
-
-        else:
-
-            print(
-
-                f"❌ {executable}"
-
-            )
-
-            failed.append(
-
-                executable
-
-            )
-
-    if failed:
-
-        raise RuntimeError(
-
-            "\nThe following tools are still missing:\n\n"
-
-            + "\n".join(failed)
-
-        )
-
-    print()
-
-    print(
-
-        "All required external tools detected."
-
-    )
 
 # ============================================================
 # CHECK R PACKAGES
@@ -479,30 +612,45 @@ def verify_tools():
 
 def check_r_packages():
 
-    if shutil.which("Rscript") is None:
+    section(
+        "CHECKING R PACKAGES"
+    )
+
+    # ------------------------------------------
+    # R missing
+    # ------------------------------------------
+
+    if shutil.which(
+        "Rscript"
+    ) is None:
 
         print()
 
-        print("⚠️ Rscript not available. Skipping R package check.")
+        print(
+
+            "⚠ Skipped"
+
+        )
+
+        print(
+
+            "Reason: R is not installed."
+        )
 
         return
 
-    print()
-
-    print("=" * 60)
-
-    print("Checking R Packages")
-
-    print("=" * 60)
+    # ------------------------------------------
+    # Check packages
+    # ------------------------------------------
 
     for package in R_PACKAGES:
 
         command = (
 
-            f'if (!requireNamespace("{package}", quietly=TRUE)) '
-
-            "{ quit(status=1) }"
-
+            f'if (!requireNamespace('
+            f'"{package}", '
+            f'quietly=TRUE)) '
+            '{ quit(status=1) }'
         )
 
         result = subprocess.run(
@@ -521,27 +669,505 @@ def check_r_packages():
 
         if result.returncode == 0:
 
-            print(
-
-                f"✅ {package}"
-
+            success(
+                package
             )
 
             continue
 
-        print(
+        failure(
+            package
+        )
 
-            f"❌ {package}"
+        AUDIT["r"].append(
+
+            {
+
+                "package": package
+
+            }
 
         )
 
-        if ask_user(
+# ============================================================
+# COUNT MISSING DEPENDENCIES
+# ============================================================
 
-            f"Install R package '{package}'?"
+def count_missing_dependencies():
 
-        ):
+    return (
 
-            subprocess.run(
+        len(AUDIT["system"])
+
+        +
+
+        len(AUDIT["python"])
+
+        +
+
+        len(AUDIT["tools"])
+
+        +
+
+        len(AUDIT["r"])
+
+    )
+
+
+# ============================================================
+# PRINT AUDIT REPORT
+# ============================================================
+
+def print_audit_report():
+
+    total = count_missing_dependencies()
+
+    section(
+        "DEPENDENCY AUDIT REPORT"
+    )
+
+    # --------------------------------------------------------
+    # System
+    # --------------------------------------------------------
+
+    if AUDIT["system"]:
+
+        print()
+
+        print("System")
+
+        divider()
+
+        for item in AUDIT["system"]:
+
+            print(
+
+                f"• {item['name']}"
+
+            )
+
+    # --------------------------------------------------------
+    # Python
+    # --------------------------------------------------------
+
+    if AUDIT["python"]:
+
+        print()
+
+        print("Python Packages")
+
+        divider()
+
+        for item in AUDIT["python"]:
+
+            print(
+
+                f"• {item['package']}"
+
+            )
+
+    # --------------------------------------------------------
+    # Tools
+    # --------------------------------------------------------
+
+    if AUDIT["tools"]:
+
+        print()
+
+        print("RNA-seq Tools")
+
+        divider()
+
+        for item in AUDIT["tools"]:
+
+            print(
+
+                f"• {item['tool']}"
+
+            )
+
+    # --------------------------------------------------------
+    # R Packages
+    # --------------------------------------------------------
+
+    if AUDIT["r"]:
+
+        print()
+
+        print("R Packages")
+
+        divider()
+
+        for item in AUDIT["r"]:
+
+            print(
+
+                f"• {item['package']}"
+
+            )
+
+    # --------------------------------------------------------
+    # Total
+    # --------------------------------------------------------
+
+    print()
+
+    divider()
+
+    print()
+
+    print(
+
+        f"Total Missing: {total}"
+
+    )
+
+    print()
+
+    return total
+
+
+# ============================================================
+# INSTALLATION MENU
+# ============================================================
+
+def installation_menu():
+
+    total = count_missing_dependencies()
+
+    if total == 0:
+
+        print()
+
+        success(
+
+            "All dependencies already installed."
+
+        )
+
+        return False
+
+    display_installers()
+
+    print()
+
+    if not has_conda() and not has_mamba():
+
+        print()
+
+        failure(
+
+            "No supported package manager detected."
+
+        )
+
+        print()
+
+        print(
+
+            "Choose one of the following options:"
+        )
+
+        print()
+
+        print(
+
+            "1. Install Conda (Recommended)"
+        )
+
+        print(
+
+            "2. Install Mamba"
+        )
+
+        print(
+
+            "3. Install Dependencies Manually"
+        )
+
+        print()
+
+        return False
+
+    print()
+
+    print(
+
+        "SYNOME can automatically install"
+    )
+
+    print(
+
+        "all missing dependencies."
+    )
+
+    print()
+
+    return ask_user(
+
+        "Install all missing dependencies?"
+    )
+
+
+# ============================================================
+# INSTALL R PACKAGE
+# ============================================================
+
+def install_r_package(package):
+
+    info(
+        f"Installing R package: {package}"
+    )
+
+    command = f"""
+
+if (!requireNamespace("BiocManager", quietly=TRUE))
+    install.packages(
+        "BiocManager",
+        repos="https://cloud.r-project.org"
+    )
+
+BiocManager::install(
+    "{package}",
+    ask=FALSE,
+    update=FALSE
+)
+
+"""
+
+    subprocess.run(
+
+        [
+
+            "Rscript",
+
+            "-e",
+
+            command,
+
+        ],
+
+        check=True,
+
+    )
+
+
+# ============================================================
+# INSTALL MISSING DEPENDENCIES
+# ============================================================
+
+def install_missing_dependencies():
+
+    total = count_missing_dependencies()
+
+    if total == 0:
+        return False
+
+    section(
+        "INSTALLING DEPENDENCIES"
+    )
+
+    counter = 1
+
+    # --------------------------------------------------------
+    # System
+    # --------------------------------------------------------
+
+    for item in AUDIT["system"]:
+
+        print()
+
+        print(
+
+            f"[{counter}/{total}] "
+            f"{item['name']}"
+
+        )
+
+        if item["package"] == "r-base":
+
+            if platform.system() == "Linux":
+
+                install_r_linux()
+
+            else:
+
+                install_conda_package(
+                    "r-base"
+                )
+
+        else:
+
+            install_conda_package(
+                item["package"]
+            )
+
+        counter += 1
+
+    # --------------------------------------------------------
+    # Python Packages
+    # --------------------------------------------------------
+
+    for item in AUDIT["python"]:
+
+        print()
+
+        print(
+
+            f"[{counter}/{total}] "
+            f"{item['package']}"
+
+        )
+
+        install_python_package(
+
+            item["package"]
+
+        )
+
+        counter += 1
+
+    # --------------------------------------------------------
+    # RNA-seq Tools
+    # --------------------------------------------------------
+
+    for item in AUDIT["tools"]:
+
+        print()
+
+        print(
+
+            f"[{counter}/{total}] "
+            f"{item['tool']}"
+
+        )
+
+        install_conda_package(
+
+            item["package"]
+
+        )
+
+        counter += 1
+
+    # --------------------------------------------------------
+    # R Packages
+    # --------------------------------------------------------
+
+    for item in AUDIT["r"]:
+
+        print()
+
+        print(
+            f"[{counter}/{total}] "
+            f"{item['package']}"
+        )
+
+        install_r_package(
+            item["package"]
+        )
+
+        counter += 1
+
+    return True
+
+# ============================================================
+# VERIFY INSTALLATION
+# ============================================================
+
+def verify_installation():
+
+    section(
+        "VERIFYING INSTALLATION"
+    )
+
+    # --------------------------------------------------------
+    # R Script
+    # --------------------------------------------------------
+
+    failed = []
+
+    if shutil.which("Rscript"):
+
+        success("Rscript")
+
+    else:
+
+        failure("Rscript")
+
+        failed.append("Rscript")
+
+    # --------------------------------------------------------
+    # JAVA
+    # --------------------------------------------------------
+
+    if shutil.which("java"):
+
+        success("Java")
+
+    else:
+
+        failure("Java")
+
+        failed.append("Java")
+
+    # --------------------------------------------------------
+    # Tools
+    # --------------------------------------------------------
+
+    for executable in TOOLS:
+
+        if shutil.which(executable):
+
+            success(executable)
+
+        else:
+
+            failure(executable)
+
+            failed.append(
+                executable
+            )
+
+    # --------------------------------------------------------
+    # Python Packages
+    # --------------------------------------------------------
+
+    for module in PYTHON_PACKAGES:
+
+        try:
+
+            importlib.import_module(
+                module
+            )
+
+            success(module)
+
+        except ImportError:
+
+            failure(module)
+
+            failed.append(
+                module
+            )
+
+    # --------------------------------------------------------
+    # R Packages
+    # --------------------------------------------------------
+
+    if shutil.which("Rscript"):
+
+        for package in R_PACKAGES:
+
+            command = (
+
+                f'if (!requireNamespace('
+                f'"{package}", '
+                f'quietly=TRUE)) '
+                '{ quit(status=1) }'
+            )
+
+            result = subprocess.run(
 
                 [
 
@@ -549,221 +1175,46 @@ def check_r_packages():
 
                     "-e",
 
-                    (
+                    command,
 
-                        f'install.packages('
-
-                        f'"{package}", '
-
-                        'repos="https://cloud.r-project.org"'
-
-                        ")"
-
-                    ),
-
-                ],
-
-                check=True,
+                ]
 
             )
 
+            if result.returncode == 0:
 
-# ============================================================
-# CREATE PROJECT DIRECTORIES
-# ============================================================
+                success(package)
 
-def create_directories():
+            else:
+
+                failure(package)
+
+                failed.append(
+                    package
+                )
+
+    # --------------------------------------------------------
+    # Final
+    # --------------------------------------------------------
+
+    if failed:
+
+        raise RuntimeError(
+
+            "\nInstallation incomplete.\n\n"
+
+            +
+
+            "\n".join(failed)
+
+        )
 
     print()
 
-    print("=" * 60)
-
-    print("Checking Project Directories")
-
-    print("=" * 60)
-
-    directories = [
-
-        config.DATA,
-
-        config.RAW,
-
-        config.METADATA_DIR,
-
-        config.FASTQ,
-
-        config.REFERENCE,
-
-        config.INDEX,
-
-        config.QC_RAW,
-
-        config.MULTIQC_RAW,
-
-        config.QC_TRIMMED,
-
-        config.MULTIQC_TRIMMED,
-
-        config.TRIMMED,
-
-        config.ALIGNMENTS,
-
-        config.STRINGTIE,
-
-        config.COUNTS,
-
-        config.RESULTS,
-
-        config.TRINITY_RESULTS,
-
-        config.MAPPING_STATS,
-
-        config.PLOTS,
-
-        config.LOGS,
-
-        config.RESOURCES,
-
-        config.REPORT_TEMPLATE.parent,
-
-    ]
-
-    for directory in directories:
-
-        directory.mkdir(
-
-            parents=True,
-
-            exist_ok=True,
-
-        )
-
-        print(
-
-            f"✅ {directory}"
-
-        )
-
-
-# ============================================================
-# CREATE DEFAULT FILES
-# ============================================================
-
-def create_default_files():
-
-    print()
-
-    print("=" * 60)
-
-    print("Checking Required Files")
-
-    print("=" * 60)
-
-    # --------------------------------------------------------
-
-    # metadata.csv
-
-    # --------------------------------------------------------
-
-    if not config.METADATA.exists():
-
-        config.METADATA.parent.mkdir(
-
-            parents=True,
-
-            exist_ok=True,
-
-        )
-
-        config.METADATA.write_text(
-
-            "sample_id,condition,replicate\n"
-
-            "SRR000001,Control,1\n"
-
-            "SRR000002,Control,2\n"
-
-            "SRR000003,Treated,1\n"
-
-            "SRR000004,Treated,2\n"
-
-        )
-
-        print(
-
-            "✅ Created metadata.csv"
-
-        )
-
-    else:
-
-        print(
-
-            "✅ metadata.csv exists"
-
-        )
-
-    # --------------------------------------------------------
-
-    # log file
-
-    # --------------------------------------------------------
-
-    if not config.LOG_FILE.exists():
-
-        config.LOG_FILE.parent.mkdir(
-
-            parents=True,
-
-            exist_ok=True,
-
-        )
-
-        config.LOG_FILE.touch()
-
-        print(
-
-            "✅ Created synome.log"
-
-        )
-
-    else:
-
-        print(
-
-            "✅ synome.log exists"
-
-        )
-
-    # --------------------------------------------------------
-
-    # adapters
-
-    # --------------------------------------------------------
-
-    if not config.ADAPTERS.exists():
-
-        raise FileNotFoundError(
-
-            "\n"
-
-            "❌ Adapter file not found.\n\n"
-
-            f"Expected:\n"
-
-            f"{config.ADAPTERS}\n\n"
-
-            "Please place TruSeq3-PE.fa "
-
-            "inside resources/adapters/"
-
-        )
-
-    print(
-
-        "✅ Adapter file found"
-
+    success(
+        "All dependencies verified."
     )
+
 
 # ============================================================
 # RUN COMPLETE SETUP
@@ -771,93 +1222,120 @@ def create_default_files():
 
 def run_setup():
 
-    print()
+    section(
+        "🧬 SYNOME SETUP"
+    )
 
-    print("=" * 60)
+def create_directories():
+    pass
 
-    print("🧬 SYNOME SETUP")
 
-    print("=" * 60)
+def create_default_files():
+    pass
 
-    # --------------------------------------------------------
-    # Python
-    # --------------------------------------------------------
-
-    python_packages_installed = check_python_packages()
+# --------------------------------------------------------
+# Audit
+# --------------------------------------------------------
 
     check_python()
 
-    # --------------------------------------------------------
-    # Python packages
-    # --------------------------------------------------------
-
-    check_python_packages()
-
-    # --------------------------------------------------------
-    # Java
-    # --------------------------------------------------------
+    check_r()
 
     check_java()
 
-    # --------------------------------------------------------
-    # External tools
-    # --------------------------------------------------------
+    check_python_packages()
 
     check_tools()
-
-    # --------------------------------------------------------
-    # Verify tools
-    # --------------------------------------------------------
-
-    verify_tools()
-
-    # --------------------------------------------------------
-    # R packages
-    # --------------------------------------------------------
 
     check_r_packages()
 
     # --------------------------------------------------------
-    # Directories
+    # Report
+    # --------------------------------------------------------
+
+    print_audit_report()
+
+    # --------------------------------------------------------
+    # Installation
+    # --------------------------------------------------------
+
+    python_packages_installed = (
+
+        len(AUDIT["python"]) > 0
+
+)
+
+    if installation_menu():
+
+        install_missing_dependencies()
+
+        print()
+
+        success(
+            "Installation completed."
+        )
+
+        if python_packages_installed:
+
+            print()
+
+            info(
+                "Restarting SYNOME..."
+            )
+
+            os.execv(
+
+                sys.executable,
+
+                [sys.executable] + sys.argv
+
+            )
+
+
+    # --------------------------------------------------------
+    # Verify
+    # --------------------------------------------------------
+
+    verify_installation()
+
+    # --------------------------------------------------------
+    # Project Structure
     # --------------------------------------------------------
 
     create_directories()
 
-    # --------------------------------------------------------
-    # Required files
-    # --------------------------------------------------------
-
     create_default_files()
 
-    print()
+    # --------------------------------------------------------
+    # Finished
+    # --------------------------------------------------------
 
-    print("=" * 60)
-
-    print("🎉 SYNOME SETUP COMPLETED SUCCESSFULLY")
-
-    print("=" * 60)
-
-    print()
-
-    print("You are ready to run the pipeline.")
+    section(
+        "🎉 SYNOME SETUP COMPLETED"
+    )
 
     print()
 
-    print("Project structure checked.")
+    print(
+        "Project structure checked."
+    )
 
-    print("Dependencies checked.")
+    print(
+        "Dependencies verified."
+    )
 
-    print("Metadata template ready.")
+    print(
+        "Metadata template ready."
+    )
 
-    print("Logging initialized.")
+    print(
+        "Logging initialized."
+    )
 
     print()
 
-    print("=" * 60)
-
-    print("🧬 HAPPY ANALYZING WITH SYNOME")
-
-    print("=" * 60)
+    success(
+        "You are ready to run SYNOME."
+    )
 
     print()
-

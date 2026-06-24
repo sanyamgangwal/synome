@@ -260,4 +260,4 @@ Future planned features include:
 * KEGG and GO analysis
 * Batch effect correction
 * Multi-thread optimization
-* Cloud execution support
+* Cloud execution supportp

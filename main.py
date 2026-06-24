@@ -2,6 +2,9 @@ from pathlib import Path
 import config
 from modules.synome_setup import run_setup
 from modules.logger import SynomeLogger
+import time
+
+START_TIME = time.time()
 
 
 # --------------------------------------------------
@@ -103,6 +106,18 @@ print(
 
 metadata = load_metadata(config.METADATA)
 
+from modules.report_state import REPORT
+
+REPORT.samples = len(metadata)
+
+REPORT.reference = FASTA.name
+
+REPORT.output = str(config.RESULTS)
+
+REPORT.html = str(
+    config.RESULTS / "report.html"
+)
+
 files = find_fastq_files(config.RAW)
 
 plan = create_processing_plan(
@@ -115,6 +130,16 @@ print(plan)
 logger.stage_end(
     "STAGE 1 : LOADING METADATA"
 )
+
+conditions = list(
+    metadata["condition"].unique()
+)
+
+if len(conditions) == 2:
+
+    REPORT.comparison = (
+        f"{conditions[0]} vs {conditions[1]}"
+    )
 
 
 # --------------------------------------------------
@@ -664,8 +689,27 @@ logger.stage_end(
     "STAGE 22 : HTML REPORT"
 )
 
-logger.info("=" * 60)
-logger.info("🎉 SYNOME PIPELINE COMPLETED SUCCESSFULLY 🎉")
-logger.info("=" * 60)
+from modules.final_summary import (
+    print_final_summary
+)
 
-logger.runtime_summary()
+END_TIME = time.time()
+
+runtime = (
+    f"{(END_TIME - START_TIME)/60:.2f} min"
+)
+
+conditions = list(
+    metadata["condition"].unique()
+)
+
+comparison = (
+    f"{conditions[0]} vs {conditions[1]}"
+)
+
+print_final_summary(
+    samples=len(metadata),
+    reference=FASTA.name,
+    comparison=comparison,
+    runtime=runtime,
+)
