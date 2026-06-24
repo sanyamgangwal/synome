@@ -12,7 +12,7 @@ import config
 # SYNOME SETUP CONFIGURATION
 # ============================================================
 
-SYNOME_VERSION = "2.0.0"
+# SYNOME_VERSION = "2.0.0"
 
 
 # ============================================================
@@ -160,7 +160,18 @@ def ask_user(message):
 
 def has_conda():
 
-    return shutil.which("conda") is not None
+    if shutil.which("conda"):
+
+        return True
+
+    conda_path = (
+        Path.home()
+        / "miniconda3"
+        / "bin"
+        / "conda"
+    )
+
+    return conda_path.exists()
 
 
 def has_mamba():
@@ -170,13 +181,22 @@ def has_mamba():
 
 def get_installer():
 
-    if has_mamba():
-
+    if shutil.which("mamba"):
         return "mamba"
 
-    if has_conda():
-
+    if shutil.which("conda"):
         return "conda"
+
+    conda_path = (
+        Path.home()
+        / "miniconda3"
+        / "bin"
+        / "conda"
+    )
+
+    if conda_path.exists():
+
+        return str(conda_path)
 
     return None
 
@@ -193,30 +213,20 @@ def display_installers():
 
     if has_conda():
 
-        success("Conda")
+        print("Recommended: Conda")
+
+    elif has_mamba():
+
+        print("Recommended: Mamba")
 
     else:
 
-        failure("Conda")
+        print("Recommended: Install Conda")
 
-    if has_mamba():
-
-        success("Mamba")
-
-    else:
-
-        failure("Mamba")
-
-    print()
-
-    print(
-        "Recommended: Conda"
-    )
-
-    print(
-        "Reason: Most stable option for "
-        "bioinformatics software."
-    )
+        print(
+            "Reason: Most stable option for "
+            "bioinformatics software."
+            )
 
 
 # ============================================================
@@ -225,30 +235,70 @@ def display_installers():
 
 def install_python_package(package):
 
+    ensure_pip()
+
     info(
         f"Installing Python package: {package}"
+    )
+
+    python_exe = get_python_executable()
+
+    subprocess.run(
+        [
+            python_exe,
+            "-m",
+            "pip",
+            "install",
+            package,
+        ],
+        check=True,
+    )
+
+# ============================================================
+# ENSURE PIP
+# ============================================================
+
+def ensure_pip():
+
+    python_exe = get_python_executable()
+
+    try:
+
+        subprocess.run(
+
+            [
+                python_exe,
+                "-m",
+                "pip",
+                "--version",
+            ],
+
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+
+        return
+
+    except Exception:
+
+        pass
+
+    info(
+        "Installing pip..."
     )
 
     subprocess.run(
 
         [
-
-            sys.executable,
-
+            python_exe,
             "-m",
-
-            "pip",
-
-            "install",
-
-            package,
-
+            "ensurepip",
+            "--upgrade",
         ],
 
         check=True,
-
     )
-
 
 # ============================================================
 # INSTALL CONDA PACKAGE
@@ -261,9 +311,14 @@ def install_conda_package(package):
     if installer is None:
 
         raise RuntimeError(
-
             "Conda/Mamba not found."
         )
+    
+    accept_conda_tos()
+
+    info(
+        f"Using installer: {installer}"
+    )
 
     info(
         f"Installing: {package}"
@@ -272,23 +327,14 @@ def install_conda_package(package):
     subprocess.run(
 
         [
-
             installer,
-
             "install",
-
             "-y",
-
             "-c",
-
             "conda-forge",
-
             "-c",
-
             "bioconda",
-
             package,
-
         ],
 
         check=True,
@@ -303,28 +349,212 @@ def install_conda_package(package):
 def install_r_linux():
 
     info(
-        "Installing r-base using apt"
+        "Updating package database..."
+    )
+
+    subprocess.run(
+        [
+            "sudo",
+            "apt",
+            "update"
+        ],
+        check=True,
+    )
+
+    info(
+        "Installing r-base..."
+    )
+
+    subprocess.run(
+        [
+            "sudo",
+            "apt",
+            "install",
+            "-y",
+            "r-base",
+        ],
+        check=True,
+    )
+
+def get_python_executable():
+
+    conda_python = (
+        Path.home()
+        / "miniconda3"
+        / "bin"
+        / "python"
+    )
+
+    if conda_python.exists():
+
+        return str(conda_python)
+
+    return sys.executable
+
+# ============================================================
+# RESTART SYNOME
+# ============================================================
+
+def restart_synome():
+
+    python_exe = get_python_executable()
+
+    info(
+        f"Restarting SYNOME with {python_exe}"
+    )
+
+    restart_synome()
+
+# ============================================================
+# REBUILD AUDIT
+# ============================================================
+
+def rebuild_audit():
+
+    AUDIT["system"].clear()
+
+    AUDIT["python"].clear()
+
+    AUDIT["tools"].clear()
+
+    AUDIT["r"].clear()
+
+    check_r()
+
+    check_java()
+
+    check_python_packages()
+
+    check_tools()
+
+    check_r_packages()
+
+# ============================================================
+# INSTALL MINICONDA
+# ============================================================
+
+def install_miniconda_linux():
+
+    section(
+        "INSTALLING MINICONDA"
+    )
+
+    installer = (
+        "Miniconda3-latest-Linux-x86_64.sh"
     )
 
     subprocess.run(
 
         [
 
-            "sudo",
+            "wget",
 
-            "apt",
+            "-O",
 
-            "install",
+            installer,
 
-            "-y",
-
-            "r-base",
+            "https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh"
 
         ],
 
         check=True,
 
     )
+
+    install_path = (
+    Path.home()
+    / "miniconda3"
+)
+
+    if not install_path.exists():
+
+        subprocess.run(
+
+            [
+                "bash",
+                installer,
+                "-b",
+                "-p",
+                str(install_path)
+            ],
+
+            check=True,
+
+        )
+
+    else:
+
+        success(
+            "Miniconda already installed."
+        )
+
+        conda_path = (
+            Path.home()
+            / "miniconda3/bin/conda"
+        )
+
+        subprocess.run(
+
+            [
+
+                str(conda_path),
+
+                "init",
+
+                "bash",
+
+            ],
+
+            check=True,
+
+        )
+
+        success(
+            "Miniconda installed successfully."
+        )
+
+# ============================================================
+# ACCEPT CONDA TOS
+# ============================================================
+
+def accept_conda_tos():
+
+    installer = get_installer()
+
+    if installer is None:
+        return
+
+    channels = [
+
+        "https://repo.anaconda.com/pkgs/main",
+
+        "https://repo.anaconda.com/pkgs/r",
+
+    ]
+
+    for channel in channels:
+
+        subprocess.run(
+
+            [
+
+                installer,
+
+                "tos",
+
+                "accept",
+
+                "--override-channels",
+
+                "--channel",
+
+                channel,
+
+            ],
+
+            check=False,
+
+        )
 
 # ============================================================
 # CHECK PYTHON
@@ -472,7 +702,7 @@ def check_java():
 
                 "name": "Java",
 
-                "package": "openjdk",
+                "package": "openjdk=21",
 
             }
 
@@ -840,9 +1070,7 @@ def installation_menu():
         print()
 
         success(
-
             "All dependencies already installed."
-
         )
 
         return False
@@ -851,60 +1079,51 @@ def installation_menu():
 
     print()
 
+    # ----------------------------------------------------
+    # No Conda / Mamba
+    # ----------------------------------------------------
+
     if not has_conda() and not has_mamba():
 
-        print()
-
         failure(
-
-            "No supported package manager detected."
-
+            "Conda/Mamba not detected."
         )
 
         print()
 
-        print(
+        if ask_user(
+            "Install Miniconda automatically?"
+        ):
 
-            "Choose one of the following options:"
-        )
+            install_miniconda_linux()
 
-        print()
+            print()
 
-        print(
+            info(
+                "Restart terminal and rerun SYNOME."
+            )
 
-            "1. Install Conda (Recommended)"
-        )
-
-        print(
-
-            "2. Install Mamba"
-        )
-
-        print(
-
-            "3. Install Dependencies Manually"
-        )
-
-        print()
+            sys.exit(0)
 
         return False
+
+    # ----------------------------------------------------
+    # Conda available
+    # ----------------------------------------------------
 
     print()
 
     print(
-
         "SYNOME can automatically install"
     )
 
     print(
-
         "all missing dependencies."
     )
 
     print()
 
     return ask_user(
-
         "Install all missing dependencies?"
     )
 
@@ -986,14 +1205,8 @@ def install_missing_dependencies():
 
         if item["package"] == "r-base":
 
-            if platform.system() == "Linux":
-
-                install_r_linux()
-
-            else:
-
-                install_conda_package(
-                    "r-base"
+            install_conda_package(
+                "r-base"
                 )
 
         else:
@@ -1215,6 +1428,102 @@ def verify_installation():
         "All dependencies verified."
     )
 
+# ============================================================
+# CREATE DIRECTORIES
+# ============================================================
+
+def create_directories():
+
+    directories = [
+
+        config.LOGS,
+
+        config.DATA,
+
+        config.RAW,
+
+        config.METADATA_DIR,
+
+        config.FASTQ,
+
+        config.REFERENCE,
+
+        config.INDEX,
+
+        config.QC_RAW,
+
+        config.MULTIQC_RAW,
+
+        config.QC_TRIMMED,
+
+        config.MULTIQC_TRIMMED,
+
+        config.ALIGNMENTS,
+
+        config.COUNTS,
+
+        config.RESULTS,
+
+        config.TRIMMED,
+
+        config.STRINGTIE,
+
+        config.TRINITY_RESULTS,
+
+        config.MAPPING_STATS,
+
+        config.PLOTS,
+
+        config.RESOURCES,
+
+        config.RESOURCES / "adapters",
+
+        config.ROOT / "templates",
+
+    ]
+
+    section(
+        "CREATING DIRECTORIES"
+    )
+
+    for directory in directories:
+
+        directory.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        success(
+            str(directory)
+        )    
+
+# ============================================================
+# CREATE DEFAULT FILES
+# ============================================================
+
+def create_default_files():
+
+    section(
+        "CREATING DEFAULT FILES"
+    )
+
+    if not config.METADATA.exists():
+
+        config.METADATA.write_text(
+
+            "sample,condition,replicate,file\n"
+
+        )
+
+        success(
+            "metadata.csv"
+        )
+
+    else:
+
+        info(
+            "metadata.csv already exists"
+        )
 
 # ============================================================
 # RUN COMPLETE SETUP
@@ -1225,13 +1534,6 @@ def run_setup():
     section(
         "🧬 SYNOME SETUP"
     )
-
-def create_directories():
-    pass
-
-
-def create_default_files():
-    pass
 
 # --------------------------------------------------------
 # Audit
@@ -1269,6 +1571,8 @@ def create_default_files():
 
         install_missing_dependencies()
 
+        rebuild_audit()
+
         print()
 
         success(
@@ -1296,7 +1600,28 @@ def create_default_files():
     # Verify
     # --------------------------------------------------------
 
-    verify_installation()
+    # Verify
+
+    if count_missing_dependencies() == 0:
+
+        verify_installation()
+
+    else:
+
+        print()
+
+        failure(
+            "Setup incomplete."
+        )
+
+        print()
+
+        print(
+            "Install missing dependencies "
+            "and rerun SYNOME."
+        )
+
+        return
 
     # --------------------------------------------------------
     # Project Structure
