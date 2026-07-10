@@ -125,8 +125,6 @@ plan = create_processing_plan(
     files
 )
 
-print(plan)
-
 logger.stage_end(
     "STAGE 1 : LOADING METADATA"
 )

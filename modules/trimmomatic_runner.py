@@ -1,5 +1,6 @@
 import subprocess
 from pathlib import Path
+import os
 
 
 def run_trimmomatic(
@@ -169,6 +170,11 @@ def run_trimmomatic(
 
     print("=" * 60)
 
+
+    env = os.environ.copy()
+    env["_JAVA_OPTIONS"] = "-Xmx8G"
+
+
     subprocess.run(
 
         [
@@ -206,6 +212,7 @@ def run_trimmomatic(
         ],
 
         check=True,
+        env=env
 
     )
 

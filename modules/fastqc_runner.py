@@ -40,13 +40,15 @@ def run_fastqc(fastq_file, output_directory):
 
     )
 
-    report = (
+    # Get the correct sample name without .fq.gz/.fastq.gz extensions
+    name = fastq_file.name
 
-        output_directory
+    for ext in (".fastq.gz", ".fq.gz", ".fastq", ".fq"):
+        if name.endswith(ext):
+            name = name[:-len(ext)]
+            break
 
-        / f"{fastq_file.stem}_fastqc.html"
-
-    )
+    report = output_directory / f"{name}_fastqc.html"
 
     # --------------------------------------------------
     # Skip existing reports
