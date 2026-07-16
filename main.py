@@ -62,7 +62,7 @@ from modules.ma_plot import generate_ma_plot
 from modules.html_report import generate_html_report
 
 FASTA, GFF = find_reference_files(
-    config.REFERENCE
+    config.REFERENCE_DIR
 )
 
 # --------------------------------------------------
@@ -408,9 +408,11 @@ for sample in plan:
         config.MAPPING_STATS
     )
 
-    generate_mapping_summary(
-    config.MAPPING_STATS
-    )
+# Generate summary only once after all samples
+generate_mapping_summary(
+    config.MAPPING_STATS,
+    config.MAPPING_STATS / "mapping_summary.csv"
+)
 
 logger.stage_end(
     "STAGE 11 : MAPPING STATISTICS"
@@ -460,7 +462,6 @@ print(
 )
 
 generate_sample_list(
-    plan,
     config.STRINGTIE,
     config.SAMPLE_LIST
 )
@@ -503,11 +504,11 @@ print(
     "\n========== STAGE 15 : Native edgeR ==========\n"
 )
 
-run_native_edger(
+native = run_native_edger(
     config.EDGER,
     config.COUNTS / "gene_count_matrix.csv",
     config.METADATA,
-    config.RESULTS
+    config.NATIVE_EDGER,
 )
 
 logger.stage_end(
@@ -527,7 +528,7 @@ print(
 )
 
 create_trinity_sample_file(
-    metadata,
+    config.METADATA,
     config.TRINITY_SAMPLES
 )
 
@@ -552,10 +553,10 @@ print(
     "\n========== STAGE 17 : TRINITY edgeR ==========\n"
 )
 
-run_trinity_edger(
+trinity = run_trinity_edger(
     trinity_matrix,
     config.TRINITY_SAMPLES,
-    config.TRINITY_RESULTS
+    config.TRINITY_EDGER,
 )
 
 logger.stage_end(
@@ -563,7 +564,7 @@ logger.stage_end(
 )
 
 # --------------------------------------------------
-# Stage 18 : PCA
+# Stage 18 : NATIVE PCA
 # --------------------------------------------------
 
 logger.stage_start(
@@ -571,17 +572,13 @@ logger.stage_start(
 )
 
 print(
-    "\n========== STAGE 18 : PCA ==========\n"
+    "\n========== STAGE 18 : NATIVE PCA ==========\n"
 )
 
 generate_pca_plot(
-
-    config.RESULTS / "normalized_counts.csv",
-
+    native.normalized,
     config.METADATA,
-
-    config.PLOTS
-
+    config.NATIVE_PLOTS,
 )
 
 logger.stage_end(
@@ -589,7 +586,7 @@ logger.stage_end(
 )
 
 # --------------------------------------------------
-# Stage 19 : Volcano Plot
+# Stage 19 : NATIVE Volcano Plot
 # --------------------------------------------------
 
 logger.stage_start(
@@ -597,15 +594,12 @@ logger.stage_start(
 )
 
 print(
-    "\n========== STAGE 19 : VOLCANO PLOT ==========\n"
+    "\n========== STAGE 19 : NATIVE VOLCANO PLOT ==========\n"
 )
 
 generate_volcano_plot(
-
-    config.RESULTS / "edger_results.csv",
-
-    config.PLOTS
-
+    native.deg,
+    config.NATIVE_PLOTS,
 )
 
 logger.stage_end(
@@ -613,7 +607,7 @@ logger.stage_end(
 )
 
 # --------------------------------------------------
-# Stage 20 : Heatmap
+# Stage 20 : NATIVE Heatmap
 # --------------------------------------------------
 
 logger.stage_start(
@@ -621,15 +615,12 @@ logger.stage_start(
 )
 
 print(
-    "\n========== STAGE 20 : HEATMAP ==========\n"
+    "\n========== STAGE 20 : NATIVE HEATMAP ==========\n"
 )
 
 generate_heatmap(
-
-    config.RESULTS
-    / "normalized_counts.csv",
-    config.RESULTS / "edger_results.csv",
-    config.PLOTS
+    native.normalized,
+    config.NATIVE_PLOTS,
 )
 
 logger.stage_end(
@@ -637,7 +628,7 @@ logger.stage_end(
 )
 
 # --------------------------------------------------
-# Stage 21 : MA Plot
+# Stage 21 : NATIVE MA Plot
 # --------------------------------------------------
 
 logger.stage_start(
@@ -645,16 +636,12 @@ logger.stage_start(
 )
 
 print(
-    "\n========== STAGE 21 : MA PLOT ==========\n"
+    "\n========== STAGE 21 : NATIVE MA PLOT ==========\n"
 )
 
 generate_ma_plot(
-
-    config.RESULTS
-    / "edger_results.csv",
-
-    config.PLOTS
-
+    native.deg,
+    config.NATIVE_PLOTS,
 )
 
 logger.stage_end(
@@ -662,15 +649,100 @@ logger.stage_end(
 )
 
 # --------------------------------------------------
-# Stage 22 : HTML REPORT
+# Stage 22 : TRINITY PCA
 # --------------------------------------------------
 
 logger.stage_start(
-    "STAGE 22 : HTML REPORT"
+    "STAGE 22 : TRINITY PCA"
 )
 
 print(
-    "\n========== STAGE 22 : HTML REPORT ==========\n"
+    "\n========== STAGE 22 : TRINITY PCA ==========\n"
+)
+
+generate_pca_plot(
+    trinity.normalized,
+    config.METADATA,
+    config.TRINITY_PLOTS,
+)
+
+logger.stage_end(
+    "STAGE 22 : TRINITY PCA"
+)
+
+# --------------------------------------------------
+# Stage 23 : TRINITY Volcano Plot
+# --------------------------------------------------
+
+logger.stage_start(
+    "STAGE 23 : TRINITY VOLCANO"
+)
+
+print(
+    "\n========== STAGE 23 : TRINITY VOLCANO ==========\n"
+)
+
+generate_volcano_plot(
+    trinity.deg,
+    config.TRINITY_PLOTS,
+)
+
+logger.stage_end(
+    "STAGE 23 : TRINITY VOLCANO"
+)
+
+# --------------------------------------------------
+# Stage 24 : TRINITY Heatmap
+# --------------------------------------------------
+
+logger.stage_start(
+    "STAGE 24 : TRINITY HEATMAP"
+)
+
+print(
+    "\n========== STAGE 24 : TRINITY HEATMAP ==========\n"
+)
+
+generate_heatmap(
+    trinity.normalized,
+    config.TRINITY_PLOTS,
+)
+
+logger.stage_end(
+    "STAGE 24 : TRINITY HEATMAP"
+)
+
+# --------------------------------------------------
+# Stage 25 : TRINITY MA Plot
+# --------------------------------------------------
+
+logger.stage_start(
+    "STAGE 25 : TRINITY MA"
+)
+
+print(
+    "\n========== STAGE 25 : TRINITY MA ==========\n"
+)
+
+generate_ma_plot(
+    trinity.deg,
+    config.TRINITY_PLOTS,
+)
+
+logger.stage_end(
+    "STAGE 25 : TRINITY MA"
+)
+
+# --------------------------------------------------
+# Stage 26 : HTML REPORT
+# --------------------------------------------------
+
+logger.stage_start(
+    "STAGE 26 : HTML REPORT"
+)
+
+print(
+    "\n========== STAGE 26 : HTML REPORT ==========\n"
 )
 
 generate_html_report(
@@ -684,7 +756,7 @@ generate_html_report(
 )
 
 logger.stage_end(
-    "STAGE 22 : HTML REPORT"
+    "STAGE 26 : HTML REPORT"
 )
 
 from modules.final_summary import (

@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+
+{{PROJECT_NAME}}
+
+</title>
+
+<link
+rel="preconnect"
+href="https://fonts.googleapis.com"
+>
+
+<link
+rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin
+>
+
+<link
+href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet"
+>
+
+<link
+rel="stylesheet"
+href="style.css"
+>
+
+</head>
+
+<body class="dark">
+
+<div id="loader">
+
+<div class="loader-logo">
+
+SYNOME
+
+</div>
+
+<div class="loader-text">
+
+Preparing Analysis Report...
+
+</div>
+
+</div>
+
+
+
+<div id="progress-bar"></div>
+
+
+
+<div id="image-modal">
+
+<span id="close-modal">
+
+&times;
+
+</span>
+
+<img
+id="modal-image"
+alt="Expanded Plot"
+>
+
+</div>
+
+
+
+<aside class="sidebar">
+
+<div class="logo-area">
+
+<div class="logo">
+
+{{PROJECT_SHORT}}
+
+</div>
+
+<div class="logo-subtitle">
+
+RNA-Seq Analysis Platform
+
+</div>
+
+</div>
+
+
+
+<nav>
+
+<ul>
+
+<li>
+
+<a href="#overview">
+
+🏠 Overview
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#project">
+
+📁 Project
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#pipeline">
+
+⚙ Pipeline
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#mapping">
+
+🧬 Mapping
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#native">
+
+📈 Native edgeR
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#trinity">
+
+🧪 Trinity edgeR
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#comparison">
+
+⚖ Comparison
+
+</a>
+
+</li>
+
+<li>
+
+<a href="#downloads">
+
+⬇ Downloads
+
+</a>
+
+</li>
+
+</ul>
+
+</nav>
+
+
+
+<div class="sidebar-footer">
+
+Version
+
+<strong>
+
+{{VERSION}}
+
+</strong>
+
+</div>
+
+</aside>
+
+
+
+<main class="content">
+
+
+
+<section
+id="overview"
+class="section hero-section"
+>
+
+<div class="hero-left">
+
+<h1>
+
+{{PROJECT_NAME}}
+
+</h1>
+
+<h2>
+
+{{PROJECT_DESCRIPTION}}
+
+</h2>
+
+<p>
+
+Generated on
+
+<strong>
+
+{{DATE}}
+
+</strong>
+
+</p>
+
+<div class="hero-buttons">
+
+<button
+id="theme-toggle"
+>
+
+🌙 Dark Mode
+
+</button>
+
+<button>
+
+⬇ Download Report
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<div class="hero-right">
+
+<div class="hero-status">
+
+<div class="status-title">
+
+Pipeline Status
+
+</div>
+
+<div class="status-value success">
+
+{{PIPELINE_STATUS}}
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section
+id="project"
+class="section"
+>
+
+<h2>
+
+Project Information
+
+</h2>
+
+<div class="info-grid">
+
+<div class="info-card">
+
+<h3>
+
+Project Name
+
+</h3>
+
+<p>
+
+{{PROJECT_NAME}}
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>
+
+Species
+
+</h3>
+
+<p>
+
+{{SPECIES}}
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>
+
+Reference Genome
+
+</h3>
+
+<p>
+
+{{REFERENCE}}
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>
+
+Read Type
+
+</h3>
+
+<p>
+
+{{READ_TYPE}}
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>
+
+Samples
+
+</h3>
+
+<p>
+
+{{TOTAL_SAMPLES}}
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>
+
+Conditions
+
+</h3>
+
+<p>
+
+{{TOTAL_CONDITIONS}}
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>
+
+Pipeline Version
+
+</h3>
+
+<p>
+
+{{VERSION}}
+
+</p>
+
+</div>
+
+<div class="info-card">
+
+<h3>
+
+Execution Time
+
+</h3>
+
+<p>
+
+{{EXECUTION_TIME}}
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section
+id="dashboard"
+class="section"
+>
+
+<div class="section-title">
+
+<h2>
+
+Analysis Dashboard
+
+</h2>
+
+<p>
+
+High-level overview of the RNA-Seq analysis.
+
+</p>
+
+</div>
+
+<div class="dashboard-grid">
+
+<div class="dashboard-card">
+
+<div class="dashboard-icon">
+
+🧬
+
+</div>
+
+<div>
+
+<h3>
+
+Genes Detected
+
+</h3>
+
+<h1>
+
+{{TOTAL_GENES}}
+
+</h1>
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<div class="dashboard-icon">
+
+📊
+
+</div>
+
+<div>
+
+<h3>
+
+Mapped Reads
+
+</h3>
+
+<h1>
+
+{{MAPPING_PERCENT}}
+
+</h1>
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<div class="dashboard-icon">
+
+📈
+
+</div>
+
+<div>
+
+<h3>
+
+Native DEGs
+
+</h3>
+
+<h1>
+
+{{NATIVE_DEGS}}
+
+</h1>
+
+</div>
+
+</div>
+
+<div class="dashboard-card">
+
+<div class="dashboard-icon">
+
+🧪
+
+</div>
+
+<div>
+
+<h3>
+
+Trinity DEGs
+
+</h3>
+
+<h1>
+
+{{TRINITY_DEGS}}
+
+</h1>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section
+id="pipeline"
+class="section"
+>
+
+<div class="section-title">
+
+<h2>
+
+Pipeline Timeline
+
+</h2>
+
+<p>
+
+Execution status of every pipeline stage.
+
+</p>
+
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<div class="timeline-circle success">
+
+✓
+
+</div>
+
+<div class="timeline-content">
+
+<h3>
+
+Download
+
+</h3>
+
+<p>
+
+{{DOWNLOAD_STATUS}}
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-circle success">
+
+✓
+
+</div>
+
+<div class="timeline-content">
+
+<h3>
+
+Quality Control
+
+</h3>
+
+<p>
+
+{{QC_STATUS}}
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-circle success">
+
+✓
+
+</div>
+
+<div class="timeline-content">
+
+<h3>
+
+Read Trimming
+
+</h3>
+
+<p>
+
+{{TRIMMING_STATUS}}
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-circle success">
+
+✓
+
+</div>
+
+<div class="timeline-content">
+
+<h3>
+
+Alignment
+
+</h3>
+
+<p>
+
+{{ALIGNMENT_STATUS}}
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-circle success">
+
+✓
+
+</div>
+
+<div class="timeline-content">
+
+<h3>
+
+StringTie
+
+</h3>
+
+<p>
+
+{{STRINGTIE_STATUS}}
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-circle success">
+
+✓
+
+</div>
+
+<div class="timeline-content">
+
+<h3>
+
+prepDE
+
+</h3>
+
+<p>
+
+{{PREPDE_STATUS}}
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-circle success">
+
+✓
+
+</div>
+
+<div class="timeline-content">
+
+<h3>
+
+Native edgeR
+
+</h3>
+
+<p>
+
+{{NATIVE_STATUS}}
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-circle success">
+
+✓
+
+</div>
+
+<div class="timeline-content">
+
+<h3>
+
+Trinity edgeR
+
+</h3>
+
+<p>
+
+{{TRINITY_STATUS}}
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="timeline-item">
+
+<div class="timeline-circle success">
+
+✓
+
+</div>
+
+<div class="timeline-content">
+
+<h3>
+
+Interactive Report
+
+</h3>
+
+<p>
+
+{{REPORT_STATUS}}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section
+id="mapping"
+class="section"
+>
+
+<div class="section-title">
+
+<h2>
+
+Read Mapping Statistics
+
+</h2>
+
+<p>
+
+Alignment summary generated from samtools flagstat.
+
+</p>
+
+</div>
+
+
+
+<div class="summary-grid">
+
+<div class="summary-box">
+
+<h3>
+
+Average Mapping
+
+</h3>
+
+<h1>
+
+{{AVERAGE_MAPPING}}
+
+</h1>
+
+</div>
+
+<div class="summary-box">
+
+<h3>
+
+Mapped Reads
+
+</h3>
+
+<h1>
+
+{{TOTAL_MAPPED_READS}}
+
+</h1>
+
+</div>
+
+<div class="summary-box">
+
+<h3>
+
+Unmapped Reads
+
+</h3>
+
+<h1>
+
+{{TOTAL_UNMAPPED_READS}}
+
+</h1>
+
+</div>
+
+<div class="summary-box">
+
+<h3>
+
+Overall Status
+
+</h3>
+
+<h1>
+
+{{MAPPING_STATUS}}
+
+</h1>
+
+</div>
+
+</div>
+
+
+
+<div class="mapping-table">
+
+{{MAPPING_TABLE}}
+
+</div>
+
+</section>
+
+<section
+id="native"
+class="section"
+>
+
+<div class="section-title">
+
+<h2>
+
+Native edgeR Analysis
+
+</h2>
+
+<p>
+
+Differential expression analysis performed using the native edgeR workflow.
+
+</p>
+
+</div>
+
+
+
+<div class="analysis-summary">
+
+<div class="summary-card">
+
+<h3>
+
+Genes Tested
+
+</h3>
+
+<h1>
+
+{{NATIVE_TOTAL_GENES}}
+
+</h1>
+
+</div>
+
+<div class="summary-card">
+
+<h3>
+
+Significant DEGs
+
+</h3>
+
+<h1>
+
+{{NATIVE_SIGNIFICANT}}
+
+</h1>
+
+</div>
+
+<div class="summary-card">
+
+<h3>
+
+Upregulated
+
+</h3>
+
+<h1>
+
+{{NATIVE_UP}}
+
+</h1>
+
+</div>
+
+<div class="summary-card">
+
+<h3>
+
+Downregulated
+
+</h3>
+
+<h1>
+
+{{NATIVE_DOWN}}
+
+</h1>
+
+</div>
+
+</div>
+
+
+
+<div class="analysis-note">
+
+<h3>
+
+Analysis Interpretation
+
+</h3>
+
+<p>
+
+{{NATIVE_INTERPRETATION}}
+
+</p>
+
+</div>
+
+
+
+<div class="plot-grid">
+
+<div class="plot-card">
+
+<h3>
+
+Principal Component Analysis
+
+</h3>
+
+<img
+
+src="{{NATIVE_PCA}}"
+
+class="zoomable"
+
+alt="Native PCA"
+
+>
+
+</div>
+
+
+
+<div class="plot-card">
+
+<h3>
+
+Volcano Plot
+
+</h3>
+
+<img
+
+src="{{NATIVE_VOLCANO}}"
+
+class="zoomable"
+
+alt="Native Volcano"
+
+>
+
+</div>
+
+
+
+<div class="plot-card">
+
+<h3>
+
+Heatmap
+
+</h3>
+
+<img
+
+src="{{NATIVE_HEATMAP}}"
+
+class="zoomable"
+
+alt="Native Heatmap"
+
+>
+
+</div>
+
+
+
+<div class="plot-card">
+
+<h3>
+
+MA Plot
+
+</h3>
+
+<img
+
+src="{{NATIVE_MA}}"
+
+class="zoomable"
+
+alt="Native MA"
+
+>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section
+id="trinity"
+class="section"
+>
+
+<div class="section-title">
+
+<h2>
+
+Trinity edgeR Analysis
+
+</h2>
+
+<p>
+
+Differential expression analysis performed using the Trinity edgeR workflow.
+
+</p>
+
+</div>
+
+
+
+<div class="analysis-summary">
+
+<div class="summary-card">
+
+<h3>
+
+Genes Tested
+
+</h3>
+
+<h1>
+
+{{TRINITY_TOTAL_GENES}}
+
+</h1>
+
+</div>
+
+<div class="summary-card">
+
+<h3>
+
+Significant DEGs
+
+</h3>
+
+<h1>
+
+{{TRINITY_SIGNIFICANT}}
+
+</h1>
+
+</div>
+
+<div class="summary-card">
+
+<h3>
+
+Upregulated
+
+</h3>
+
+<h1>
+
+{{TRINITY_UP}}
+
+</h1>
+
+</div>
+
+<div class="summary-card">
+
+<h3>
+
+Downregulated
+
+</h3>
+
+<h1>
+
+{{TRINITY_DOWN}}
+
+</h1>
+
+</div>
+
+</div>
+
+
+
+<div class="analysis-note">
+
+<h3>
+
+Analysis Interpretation
+
+</h3>
+
+<p>
+
+{{TRINITY_INTERPRETATION}}
+
+</p>
+
+</div>
+
+
+
+<div class="plot-grid">
+
+<div class="plot-card">
+
+<h3>
+
+Principal Component Analysis
+
+</h3>
+
+<img
+
+src="{{TRINITY_PCA}}"
+
+class="zoomable"
+
+alt="Trinity PCA"
+
+>
+
+</div>
+
+
+
+<div class="plot-card">
+
+<h3>
+
+Volcano Plot
+
+</h3>
+
+<img
+
+src="{{TRINITY_VOLCANO}}"
+
+class="zoomable"
+
+alt="Trinity Volcano"
+
+>
+
+</div>
+
+
+
+<div class="plot-card">
+
+<h3>
+
+Heatmap
+
+</h3>
+
+<img
+
+src="{{TRINITY_HEATMAP}}"
+
+class="zoomable"
+
+alt="Trinity Heatmap"
+
+>
+
+</div>
+
+
+
+<div class="plot-card">
+
+<h3>
+
+MA Plot
+
+</h3>
+
+<img
+
+src="{{TRINITY_MA}}"
+
+class="zoomable"
+
+alt="Trinity MA"
+
+>
+
+</div>
+
+</div>
+
+</section>
+
+<section
+id="comparison"
+class="section"
+>
+
+<div class="section-title">
+
+<h2>
+
+Native vs Trinity Comparison
+
+</h2>
+
+<p>
+
+Comparison of the differential expression analyses generated using the native edgeR workflow and the Trinity edgeR workflow.
+
+</p>
+
+</div>
+
+
+
+<div class="comparison-grid">
+
+<div class="comparison-card">
+
+<h3>
+
+Genes Tested
+
+</h3>
+
+<table>
+
+<tr>
+
+<th>
+
+Metric
+
+</th>
+
+<th>
+
+Native
+
+</th>
+
+<th>
+
+Trinity
+
+</th>
+
+</tr>
+
+<tr>
+
+<td>
+
+Genes Tested
+
+</td>
+
+<td>
+
+{{NATIVE_TOTAL_GENES}}
+
+</td>
+
+<td>
+
+{{TRINITY_TOTAL_GENES}}
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Significant DEGs
+
+</td>
+
+<td>
+
+{{NATIVE_SIGNIFICANT}}
+
+</td>
+
+<td>
+
+{{TRINITY_SIGNIFICANT}}
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Upregulated
+
+</td>
+
+<td>
+
+{{NATIVE_UP}}
+
+</td>
+
+<td>
+
+{{TRINITY_UP}}
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>
+
+Downregulated
+
+</td>
+
+<td>
+
+{{NATIVE_DOWN}}
+
+</td>
+
+<td>
+
+{{TRINITY_DOWN}}
+
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+
+
+<div class="comparison-card">
+
+<h3>
+
+Comparison Summary
+
+</h3>
+
+<p>
+
+{{COMPARISON_SUMMARY}}
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section
+id="downloads"
+class="section"
+>
+
+<div class="section-title">
+
+<h2>
+
+Downloads
+
+</h2>
+
+<p>
+
+Download all generated outputs.
+
+</p>
+
+</div>
+
+
+
+<div class="download-grid">
+
+<a
+
+href="{{REPORT}}"
+
+download
+
+class="download-card"
+
+>
+
+📄
+
+<h3>
+
+HTML Report
+
+</h3>
+
+<p>
+
+Interactive report
+
+</p>
+
+</a>
+
+
+
+<a
+
+href="{{MAPPING_CSV}}"
+
+download
+
+class="download-card"
+
+>
+
+🧬
+
+<h3>
+
+Mapping Summary
+
+</h3>
+
+<p>
+
+CSV file
+
+</p>
+
+</a>
+
+
+
+<a
+
+href="{{NATIVE_DEG}}"
+
+download
+
+class="download-card"
+
+>
+
+📈
+
+<h3>
+
+Native edgeR
+
+</h3>
+
+<p>
+
+Differential Expression
+
+</p>
+
+</a>
+
+
+
+<a
+
+href="{{TRINITY_DEG}}"
+
+download
+
+class="download-card"
+
+>
+
+🧪
+
+<h3>
+
+Trinity edgeR
+
+</h3>
+
+<p>
+
+Differential Expression
+
+</p>
+
+</a>
+
+</div>
+
+</section>
+
+
+
+<section
+id="about"
+class="section"
+>
+
+<div class="section-title">
+
+<h2>
+
+Pipeline Information
+
+</h2>
+
+</div>
+
+
+
+<div class="info-grid">
+
+<div class="info-card">
+
+<h3>
+
+Pipeline
+
+</h3>
+
+<p>
+
+{{PROJECT_NAME}}
+
+</p>
+
+</div>
+
+
+
+<div class="info-card">
+
+<h3>
+
+Version
+
+</h3>
+
+<p>
+
+{{VERSION}}
+
+</p>
+
+</div>
+
+
+
+<div class="info-card">
+
+<h3>
+
+Execution Date
+
+</h3>
+
+<p>
+
+{{DATE}}
+
+</p>
+
+</div>
+
+
+
+<div class="info-card">
+
+<h3>
+
+Runtime
+
+</h3>
+
+<p>
+
+{{EXECUTION_TIME}}
+
+</p>
+
+</div>
+
+
+
+<div class="info-card">
+
+<h3>
+
+Reference Genome
+
+</h3>
+
+<p>
+
+{{REFERENCE}}
+
+</p>
+
+</div>
+
+
+
+<div class="info-card">
+
+<h3>
+
+Species
+
+</h3>
+
+<p>
+
+{{SPECIES}}
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<footer>
+
+<div class="footer-logo">
+
+{{PROJECT_SHORT}}
+
+</div>
+
+<p>
+
+{{PROJECT_DESCRIPTION}}
+
+</p>
+
+<p>
+
+Version
+
+<strong>
+
+{{VERSION}}
+
+</strong>
+
+</p>
+
+<p>
+
+Generated on
+
+<strong>
+
+{{DATE}}
+
+</strong>
+
+</p>
+
+<p>
+
+© {{YEAR}} SYNOME
+
+</p>
+
+</footer>
+
+
+
+</main>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
+

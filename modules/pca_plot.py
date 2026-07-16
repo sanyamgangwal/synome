@@ -48,12 +48,11 @@ def generate_pca_plot(
         )
 
     counts = pd.read_csv(
-
-        count_matrix,
-
-        index_col=0,
-
-    )
+    count_matrix,
+    sep=None,
+    engine="python",
+    index_col=0,
+)
 
     meta = pd.read_csv(
 

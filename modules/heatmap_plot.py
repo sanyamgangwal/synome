@@ -6,11 +6,8 @@ import pandas as pd
 
 
 def generate_heatmap(
-
     count_matrix,
-
-    output_file,
-
+    output_directory,
     top_n=50,
 
 ):
@@ -21,7 +18,17 @@ def generate_heatmap(
 
     count_matrix = Path(count_matrix)
 
-    output_file = Path(output_file)
+    output_directory = Path(output_directory)
+
+    output_directory.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    output_file = (
+        output_directory
+        / "heatmap.png"
+    )
 
     if not count_matrix.exists():
 
@@ -35,11 +42,15 @@ def generate_heatmap(
 
     counts = pd.read_csv(
 
-        count_matrix,
+    count_matrix,
 
-        index_col=0,
+    sep=None,
 
-    )
+    engine="python",
+
+    index_col=0,
+
+)
 
     # ------------------------------------------
     # Select most variable genes

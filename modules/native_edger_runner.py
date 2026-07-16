@@ -1,6 +1,18 @@
 import subprocess
 from pathlib import Path
 
+from dataclasses import dataclass
+from pathlib import Path
+
+from modules.edger_output import EdgeROutput
+
+@dataclass
+class EdgeROutput:
+    directory: Path
+    normalized: Path
+    deg: Path
+    plots: Path
+
 
 def run_native_edger(
     r_script,
@@ -8,130 +20,84 @@ def run_native_edger(
     metadata,
     output_directory,
 ):
-    """
-    Run edgeR differential expression analysis.
-
-    Parameters
-    ----------
-    r_script : str or Path
-
-    count_matrix : str or Path
-
-    metadata : str or Path
-
-    output_directory : str or Path
-
-    Returns
-    -------
-    Path
-
-        edgeR results CSV.
-    """
-
     r_script = Path(r_script)
-
     count_matrix = Path(count_matrix)
-
     metadata = Path(metadata)
-
     output_directory = Path(output_directory)
 
     if not r_script.exists():
-
-        raise FileNotFoundError(
-
-            f"\nR script not found:\n{r_script}"
-
-        )
+        raise FileNotFoundError(f"R script not found:\n{r_script}")
 
     if not count_matrix.exists():
-
-        raise FileNotFoundError(
-
-            f"\nCount matrix not found:\n{count_matrix}"
-
-        )
+        raise FileNotFoundError(f"Count matrix not found:\n{count_matrix}")
 
     if not metadata.exists():
-
-        raise FileNotFoundError(
-
-            f"\nMetadata file not found:\n{metadata}"
-
-        )
+        raise FileNotFoundError(f"Metadata not found:\n{metadata}")
 
     output_directory.mkdir(
-
         parents=True,
-
         exist_ok=True,
-
     )
 
-    results_file = (
-
+    normalized_counts = (
         output_directory
-
-        / "edgeR_results.csv"
-
+        / "normalized_counts.csv"
     )
 
-    # ------------------------------------------
-    # Skip completed analysis
-    # ------------------------------------------
+    deg_results = (
+        output_directory
+        / "edger_results.csv"
+    )
 
-    if results_file.exists():
+    if (
+        normalized_counts.exists()
+        and
+        deg_results.exists()
+    ):
 
-        print()
-
+        print("\n" + "=" * 60)
+        print("Native edgeR already completed.")
         print("=" * 60)
 
-        print("edgeR analysis already completed.")
+    return EdgeROutput(
+        directory=output_directory,
+        normalized=normalized_counts,
+        deg=deg_results,
+        plots=output_directory,
+    )
 
-        print("=" * 60)
-
-        return results_file
-
-    print()
-
-    print("=" * 60)
-
-    print("Running edgeR Analysis")
-
+    print("\n" + "=" * 60)
+    print("Running Native edgeR")
     print("=" * 60)
 
     subprocess.run(
-
         [
-
             "Rscript",
-
             str(r_script),
-
             str(count_matrix),
-
             str(metadata),
-
-            str(results_file),
-
+            str(output_directory),
         ],
-
         check=True,
-
     )
 
-    if not results_file.exists():
-
+    if not normalized_counts.exists():
         raise RuntimeError(
-
-            "edgeR output file was not generated."
-
+            "normalized_counts.csv was not generated."
         )
 
-    print(
+    if not deg_results.exists():
+        raise RuntimeError(
+            "edger_results.csv was not generated."
+        )
 
-        "✅ edgeR analysis completed."
+    print("✅ Native edgeR completed.")
 
-    )
-
-    return results_file
+    return EdgeROutput(
+    directory=output_directory,
+    normalized=normalized_counts,
+    deg=deg_results,
+    plots=output_directory / "plots",
+    bcv=output_directory / "BCV_plot.png",
+    mds=output_directory / "MDS_plot.png",
+)

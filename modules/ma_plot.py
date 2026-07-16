@@ -44,9 +44,13 @@ def generate_ma_plot(
 
     df = pd.read_csv(
 
-        edger_results
+    edger_results,
 
-    )
+    sep=None,
+
+    engine="python",
+
+)
 
     required = [
 

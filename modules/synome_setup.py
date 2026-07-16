@@ -1483,51 +1483,57 @@ def create_directories():
 
     directories = [
 
-        config.LOGS,
+    config.LOGS,
 
-        config.DATA,
+    config.DATA,
 
-        config.RAW,
+    config.RAW,
 
-        config.METADATA_DIR,
+    config.METADATA_DIR,
 
-        config.FASTQ,
+    config.FASTQ,
 
-        config.REFERENCE,
+    config.REFERENCE,
 
-        config.INDEX,
+    config.INDEX,
 
-        config.QC_RAW,
+    config.QC_RAW,
 
-        config.MULTIQC_RAW,
+    config.MULTIQC_RAW,
 
-        config.QC_TRIMMED,
+    config.QC_TRIMMED,
 
-        config.MULTIQC_TRIMMED,
+    config.MULTIQC_TRIMMED,
 
-        config.ALIGNMENTS,
+    config.ALIGNMENTS,
 
-        config.COUNTS,
+    config.COUNTS,
 
-        config.RESULTS,
+    config.RESULTS,
 
-        config.TRIMMED,
+    config.TRIMMED,
 
-        config.STRINGTIE,
+    config.STRINGTIE,
 
-        config.TRINITY_RESULTS,
+    config.NATIVE_EDGER,
 
-        config.MAPPING_STATS,
+    config.NATIVE_PLOTS,
 
-        config.PLOTS,
+    config.TRINITY_EDGER,
 
-        config.RESOURCES,
+    config.TRINITY_PLOTS,
 
-        config.RESOURCES / "adapters",
+    config.COMPARISON,
 
-        config.ROOT / "templates",
+    config.MAPPING_STATS,
 
-    ]
+    config.RESOURCES,
+
+    config.RESOURCES / "adapters",
+
+    config.ROOT / "templates",
+
+]
 
     section(
         "CREATING DIRECTORIES"
@@ -1557,10 +1563,8 @@ def create_default_files():
     if not config.METADATA.exists():
 
         config.METADATA.write_text(
-
-            "sample,condition,replicate,file\n"
-
-        )
+    "sample_id,condition,replicate\n"
+)
 
         success(
             "metadata.csv"

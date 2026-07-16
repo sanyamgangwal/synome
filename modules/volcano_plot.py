@@ -48,7 +48,11 @@ def generate_volcano_plot(
 
         )
 
-    df = pd.read_csv(edger_results)
+    df = pd.read_csv(
+    edger_results,
+    sep=None,
+    engine="python",
+)
 
     required = [
 
