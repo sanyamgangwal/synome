@@ -1,0 +1,215 @@
+<section
+class="section"
+id="mapping">
+
+<div class="section-header">
+
+<div>
+
+<h2 class="section-title">
+
+Alignment Quality
+
+</h2>
+
+<p class="section-subtitle">
+
+Assessment of genome alignment efficiency and mapping performance.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Summary -->
+
+<div class="card hero-card">
+
+<div class="badge">
+
+Alignment Summary
+
+</div>
+
+<p>
+
+{{MAPPING_SUMMARY}}
+
+</p>
+
+</div>
+
+<!-- KPI -->
+
+<div class="grid grid-4 mt-48">
+
+<div class="card card-success">
+
+<div class="card-title">
+
+Average Mapping
+
+</div>
+
+<div class="card-value">
+
+{{AVERAGE_MAPPING}}
+
+</div>
+
+<div class="card-description">
+
+Across all samples
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Best Sample
+
+</div>
+
+<div class="card-value">
+
+{{BEST_MAPPING}}
+
+</div>
+
+<div class="card-description">
+
+Highest alignment rate
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Lowest Sample
+
+</div>
+
+<div class="card-value">
+
+{{LOWEST_MAPPING}}
+
+</div>
+
+<div class="card-description">
+
+Lowest alignment rate
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Failed Samples
+
+</div>
+
+<div class="card-value">
+
+{{FAILED_MAPPING}}
+
+</div>
+
+<div class="card-description">
+
+Below threshold
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Distribution -->
+
+<div class="figure-card mt-48">
+
+<div class="figure-header">
+
+<div>
+
+<div class="figure-number">
+
+Figure 4
+
+</div>
+
+<div class="figure-title">
+
+Mapping Distribution
+
+</div>
+
+<div class="figure-purpose">
+
+Distribution of mapping percentages across all RNA-seq samples.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="figure-image">
+
+<img
+src="assets/mapping/mapping_distribution.png"
+alt="Mapping Distribution">
+
+</div>
+
+<div class="figure-caption">
+
+Each sample is represented by its alignment percentage against the reference genome.
+
+</div>
+
+</div>
+
+<!-- Table -->
+
+<div class="table-card mt-48">
+
+<div class="table-title">
+
+Sample Alignment Summary
+
+</div>
+
+{{MAPPING_TABLE}}
+
+</div>
+
+<!-- Interpretation -->
+
+<div class="interpretation mt-48">
+
+<div class="interpretation-title">
+
+Scientific Interpretation
+
+</div>
+
+<p>
+
+{{MAPPING_INTERPRETATION}}
+
+</p>
+
+</div>
+
+</section>

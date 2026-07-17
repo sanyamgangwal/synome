@@ -59,7 +59,7 @@ from modules.pca_plot import generate_pca_plot
 from modules.volcano_plot import generate_volcano_plot
 from modules.heatmap_plot import generate_heatmap
 from modules.ma_plot import generate_ma_plot
-from modules.html_report import generate_html_report
+from modules.report.html_report import generate_html_report
 
 FASTA, GFF = find_reference_files(
     config.REFERENCE_DIR
@@ -578,7 +578,7 @@ print(
 generate_pca_plot(
     native.normalized,
     config.METADATA,
-    config.NATIVE_PLOTS,
+    config.NATIVE_PLOTS / "PCA.png",
 )
 
 logger.stage_end(
@@ -599,7 +599,7 @@ print(
 
 generate_volcano_plot(
     native.deg,
-    config.NATIVE_PLOTS,
+    config.NATIVE_PLOTS / "Volcano.png",
 )
 
 logger.stage_end(
@@ -641,7 +641,7 @@ print(
 
 generate_ma_plot(
     native.deg,
-    config.NATIVE_PLOTS,
+    config.NATIVE_PLOTS / "MA_Plot.png",
 )
 
 logger.stage_end(
@@ -663,7 +663,7 @@ print(
 generate_pca_plot(
     trinity.normalized,
     config.METADATA,
-    config.TRINITY_PLOTS,
+    config.TRINITY_PLOTS / "PCA.png",
 )
 
 logger.stage_end(
@@ -684,7 +684,7 @@ print(
 
 generate_volcano_plot(
     trinity.deg,
-    config.TRINITY_PLOTS,
+    config.TRINITY_PLOTS / "Volcano.png",
 )
 
 logger.stage_end(
@@ -726,7 +726,7 @@ print(
 
 generate_ma_plot(
     trinity.deg,
-    config.TRINITY_PLOTS,
+    config.TRINITY_PLOTS / "MA_Plot.png",
 )
 
 logger.stage_end(
@@ -747,11 +747,23 @@ print(
 
 generate_html_report(
 
-    config.REPORT_TEMPLATE,
+    template_file=config.REPORT_LAYOUT,
 
-    config.MAPPING_STATS / "mapping_summary.csv",
+    output_file=config.REPORT_HTML,
 
-    config.REPORT
+    metadata=config.METADATA,
+
+    mapping_summary=config.MAPPING_STATS / "mapping_summary.csv",
+
+    native_deg=native.deg,
+
+    trinity_deg=trinity.deg,
+
+    native_plots=config.NATIVE_PLOTS,
+
+    trinity_plots=config.TRINITY_PLOTS,
+
+    report_assets=config.REPORT_ASSETS,
 
 )
 

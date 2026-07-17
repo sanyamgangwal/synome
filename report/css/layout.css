@@ -1,0 +1,332 @@
+/*==========================================================
+SYNOME REPORT V3
+
+Layout System
+
+==========================================================*/
+
+/*----------------------------------------------------------
+APP
+----------------------------------------------------------*/
+
+.app{
+
+    display:flex;
+
+    min-height:100vh;
+
+    background:var(--bg-primary);
+
+}
+
+/*----------------------------------------------------------
+SIDEBAR
+----------------------------------------------------------*/
+
+.sidebar{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:var(--sidebar-width);
+
+    height:100vh;
+
+    overflow-y:auto;
+
+    z-index:var(--z-sidebar);
+
+    background:rgba(17,23,34,.85);
+
+    backdrop-filter:blur(24px);
+
+    border-right:1px solid var(--border-primary);
+
+}
+
+/*----------------------------------------------------------
+MAIN CONTENT
+----------------------------------------------------------*/
+
+.main{
+
+    margin-left:var(--sidebar-width);
+
+    width:calc(100% - var(--sidebar-width));
+
+    min-height:100vh;
+
+}
+
+/*----------------------------------------------------------
+CONTENT WRAPPER
+----------------------------------------------------------*/
+
+.container{
+
+    width:min(100%,var(--container-width));
+
+    margin:auto;
+
+    padding:
+
+        var(--space-48)
+
+        var(--space-56)
+
+        var(--space-80);
+
+}
+
+/*----------------------------------------------------------
+SECTION
+----------------------------------------------------------*/
+
+.section{
+
+    margin-bottom:var(--section-gap);
+
+}
+
+.section:last-child{
+
+    margin-bottom:0;
+
+}
+
+/*----------------------------------------------------------
+SECTION HEADER
+----------------------------------------------------------*/
+
+.section-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:flex-end;
+
+    gap:var(--space-32);
+
+    margin-bottom:var(--space-40);
+
+}
+
+.section-title{
+
+    font-size:var(--font-h2);
+
+    font-weight:var(--fw-black);
+
+    color:var(--text-primary);
+
+}
+
+.section-subtitle{
+
+    margin-top:var(--space-12);
+
+    max-width:700px;
+
+    color:var(--text-secondary);
+
+}
+
+/*----------------------------------------------------------
+DIVIDER
+----------------------------------------------------------*/
+
+.divider{
+
+    height:1px;
+
+    width:100%;
+
+    margin:
+
+        var(--space-32)
+
+        0;
+
+    background:var(--border-primary);
+
+}
+
+/*----------------------------------------------------------
+GRID
+----------------------------------------------------------*/
+
+.grid{
+
+    display:grid;
+
+    gap:var(--space-24);
+
+}
+
+.grid-2{
+
+    grid-template-columns:
+
+        repeat(2,1fr);
+
+}
+
+.grid-3{
+
+    grid-template-columns:
+
+        repeat(3,1fr);
+
+}
+
+.grid-4{
+
+    grid-template-columns:
+
+        repeat(4,1fr);
+
+}
+
+.grid-5{
+
+    grid-template-columns:
+
+        repeat(5,1fr);
+
+}
+
+/*----------------------------------------------------------
+FLEX
+----------------------------------------------------------*/
+
+.flex{
+
+    display:flex;
+
+}
+
+.flex-between{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.flex-center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.flex-column{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+/*----------------------------------------------------------
+PAGE TITLE
+----------------------------------------------------------*/
+
+.page-title{
+
+    font-size:var(--font-hero);
+
+    font-weight:var(--fw-black);
+
+    letter-spacing:-2px;
+
+    margin-bottom:var(--space-20);
+
+}
+
+.page-description{
+
+    max-width:850px;
+
+    color:var(--text-secondary);
+
+    font-size:18px;
+
+}
+
+/*----------------------------------------------------------
+CONTENT SPACING
+----------------------------------------------------------*/
+
+.mb-8{
+
+    margin-bottom:var(--space-8);
+
+}
+
+.mb-16{
+
+    margin-bottom:var(--space-16);
+
+}
+
+.mb-24{
+
+    margin-bottom:var(--space-24);
+
+}
+
+.mb-32{
+
+    margin-bottom:var(--space-32);
+
+}
+
+.mb-48{
+
+    margin-bottom:var(--space-48);
+
+}
+
+.mt-24{
+
+    margin-top:var(--space-24);
+
+}
+
+.mt-48{
+
+    margin-top:var(--space-48);
+
+}
+
+.mt-64{
+
+    margin-top:var(--space-64);
+
+}
+
+/*----------------------------------------------------------
+WIDTH HELPERS
+----------------------------------------------------------*/
+
+.w-100{
+
+    width:100%;
+
+}
+
+.max-content{
+
+    max-width:var(--content-width);
+
+}

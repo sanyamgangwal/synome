@@ -1,0 +1,279 @@
+<section class="section" id="comparison">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2 class="section-title">
+
+                Method Comparison
+
+            </h2>
+
+            <p class="section-subtitle">
+
+                Comparison between Native edgeR and Trinity edgeR differential expression analyses.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- EXECUTIVE SUMMARY -->
+
+    <div class="card hero-card">
+
+        <div class="badge">
+
+            Comparison Summary
+
+        </div>
+
+        <p>
+
+            {{COMPARISON_SUMMARY}}
+
+        </p>
+
+    </div>
+
+    <!-- KPI -->
+
+    <div class="grid grid-4 mt-48">
+
+        <div class="card card-success">
+
+            <div class="card-title">
+
+                Agreement
+
+            </div>
+
+            <div class="card-value">
+
+                {{METHOD_AGREEMENT}}
+
+            </div>
+
+            <div class="card-description">
+
+                Overall concordance
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-title">
+
+                Shared DEGs
+
+            </div>
+
+            <div class="card-value">
+
+                {{SHARED_GENES}}
+
+            </div>
+
+            <div class="card-description">
+
+                Identified by both methods
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-title">
+
+                Native Only
+
+            </div>
+
+            <div class="card-value">
+
+                {{NATIVE_UNIQUE}}
+
+            </div>
+
+            <div class="card-description">
+
+                Unique discoveries
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-title">
+
+                Trinity Only
+
+            </div>
+
+            <div class="card-value">
+
+                {{TRINITY_UNIQUE}}
+
+            </div>
+
+            <div class="card-description">
+
+                Unique discoveries
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- VISUAL COMPARISON -->
+
+    <div class="figure-grid mt-48">
+
+        <div class="figure-card">
+
+            <div class="figure-header">
+
+                <div>
+
+                    <div class="figure-number">
+
+                        Figure 13
+
+                    </div>
+
+                    <div class="figure-title">
+
+                        DEG Overlap
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="figure-image">
+
+                <img
+                src="assets/comparison/venn.png"
+                alt="Venn Diagram">
+
+            </div>
+
+            <div class="figure-caption">
+
+                Overlap of significant genes detected by both differential expression workflows.
+
+            </div>
+
+        </div>
+
+        <div class="figure-card">
+
+            <div class="figure-header">
+
+                <div>
+
+                    <div class="figure-number">
+
+                        Figure 14
+
+                    </div>
+
+                    <div class="figure-title">
+
+                        logFC Correlation
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="figure-image">
+
+                <img
+                src="assets/comparison/correlation.png"
+                alt="Correlation">
+
+            </div>
+
+            <div class="figure-caption">
+
+                Correlation of log2 fold-change estimates between both methods.
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-card mt-48">
+
+        <div class="table-title">
+
+            Shared Differentially Expressed Genes
+
+        </div>
+
+        {{SHARED_GENE_TABLE}}
+
+    </div>
+
+    <!-- UNIQUE -->
+
+    <div class="grid grid-2 mt-48">
+
+        <div class="card">
+
+            <h3>
+
+                Native edgeR Exclusive Genes
+
+            </h3>
+
+            {{NATIVE_ONLY_TABLE}}
+
+        </div>
+
+        <div class="card">
+
+            <h3>
+
+                Trinity Exclusive Genes
+
+            </h3>
+
+            {{TRINITY_ONLY_TABLE}}
+
+        </div>
+
+    </div>
+
+    <!-- CONCLUSION -->
+
+    <div class="interpretation mt-48">
+
+        <div class="interpretation-title">
+
+            Scientific Conclusion
+
+        </div>
+
+        <p>
+
+            {{COMPARISON_INTERPRETATION}}
+
+        </p>
+
+    </div>
+
+</section>

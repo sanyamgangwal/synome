@@ -1,0 +1,185 @@
+<section
+class="section"
+id="pipeline">
+
+<div class="section-header">
+
+<div>
+
+<h2 class="section-title">
+
+Workflow Progress
+
+</h2>
+
+<p class="section-subtitle">
+
+Complete computational workflow executed by SYNOME.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="card hero-card">
+
+<h3>
+
+Pipeline Overview
+
+</h3>
+
+<div class="pipeline-diagram">
+
+{{PIPELINE_DIAGRAM}}
+
+</div>
+
+</div>
+
+<div class="grid grid-4 mt-48">
+
+<div class="card">
+
+<div class="card-title">
+
+Download
+
+</div>
+
+<div class="card-description">
+
+SRA Toolkit
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Quality Control
+
+</div>
+
+<div class="card-description">
+
+FastQC + MultiQC
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Alignment
+
+</div>
+
+<div class="card-description">
+
+Bowtie2
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Assembly
+
+</div>
+
+<div class="card-description">
+
+StringTie
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Gene Counts
+
+</div>
+
+<div class="card-description">
+
+prepDE.py
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Native edgeR
+
+</div>
+
+<div class="card-description">
+
+Differential Expression
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Trinity edgeR
+
+</div>
+
+<div class="card-description">
+
+Differential Expression
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Interactive Report
+
+</div>
+
+<div class="card-description">
+
+Generated Successfully
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card mt-48">
+
+<h3>
+
+Pipeline Health
+
+</h3>
+
+{{PIPELINE_STATUS_TABLE}}
+
+</div>
+
+</section>

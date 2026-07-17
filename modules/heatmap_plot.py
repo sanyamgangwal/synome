@@ -27,7 +27,7 @@ def generate_heatmap(
 
     output_file = (
         output_directory
-        / "heatmap.png"
+        / "Heatmap.png"
     )
 
     if not count_matrix.exists():

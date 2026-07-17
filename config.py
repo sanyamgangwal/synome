@@ -43,7 +43,7 @@ NATIVE_PLOTS = NATIVE_EDGER / "plots"
 NATIVE_NORMALIZED = NATIVE_EDGER / "normalized_counts.csv"
 NATIVE_DEG = NATIVE_EDGER / "edger_results.csv"
 
-TRINITY_EDGER = RESULTS / "trinity"
+TRINITY_EDGER = RESULTS / "trinity_edger"
 TRINITY_PLOTS = TRINITY_EDGER / "plots"
 TRINITY_NORMALIZED = TRINITY_EDGER / "normalized_counts.csv"
 TRINITY_DEG = TRINITY_EDGER / "edger_results.csv"
@@ -54,9 +54,6 @@ MAPPING_STATS = RESULTS / "mapping_stats"
 
 PLOTS = RESULTS / "plots"
 
-REPORT = RESULTS / "report.html"
-REPORT_TEMPLATE = ROOT / "templates" / "report_template.html"
-
 RESOURCES = ROOT / "resources"
 
 ADAPTERS = RESOURCES / "adapters" / "TruSeq3-PE.fa"
@@ -64,3 +61,26 @@ ADAPTERS = RESOURCES / "adapters" / "TruSeq3-PE.fa"
 PREPDE = RESOURCES / "adapters" / "stringtie" / "prepDE.py3"
 
 EDGER = ROOT / "scripts" / "edger_analysis.R"
+
+REPORT = ROOT / "report"
+
+REPORT_HTML = REPORT / "report.html"
+
+
+REPORT_LAYOUT = REPORT / "layout.html"
+
+REPORT_TEMPLATE = REPORT / "report_template.html"
+
+REPORT_STYLE = REPORT / "style.css"
+
+REPORT_SCRIPT = REPORT / "script.js"
+
+REPORT_ASSETS = REPORT / "assets"
+
+REPORT_NATIVE = REPORT_ASSETS / "native"
+
+REPORT_TRINITY = REPORT_ASSETS / "trinity"
+
+REPORT_MAPPING = REPORT_ASSETS / "mapping"
+
+REPORT_COMPARISON = REPORT_ASSETS / "comparison"

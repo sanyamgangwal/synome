@@ -1,0 +1,313 @@
+<section
+class="section"
+id="native">
+
+<div class="section-header">
+
+<div>
+
+<h2 class="section-title">
+
+Differential Expression Analysis
+
+</h2>
+
+<p class="section-subtitle">
+
+Native edgeR differential expression results.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- SUMMARY -->
+
+<div class="card hero-card">
+
+<div class="badge">
+
+Native edgeR Summary
+
+</div>
+
+<p>
+
+{{NATIVE_SUMMARY}}
+
+</p>
+
+</div>
+
+<!-- KPI -->
+
+<div class="grid grid-4 mt-48">
+
+<div class="card card-success">
+
+<div class="card-title">
+
+Significant Genes
+
+</div>
+
+<div class="card-value">
+
+{{NATIVE_SIGNIFICANT}}
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Upregulated
+
+</div>
+
+<div class="card-value">
+
+{{NATIVE_UP}}
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Downregulated
+
+</div>
+
+<div class="card-value">
+
+{{NATIVE_DOWN}}
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+FDR Threshold
+
+</div>
+
+<div class="card-value">
+
+{{NATIVE_FDR}}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PCA + Volcano -->
+
+<div class="figure-grid mt-48">
+
+<div class="figure-card">
+
+<div class="figure-header">
+
+<div>
+
+<div class="figure-number">
+
+Figure 5
+
+</div>
+
+<div class="figure-title">
+
+Principal Component Analysis
+
+</div>
+
+</div>
+
+</div>
+
+<div class="figure-image">
+
+<img
+src="assets/native/PCA.png">
+
+</div>
+
+<div class="figure-caption">
+
+Sample clustering based on normalized expression.
+
+</div>
+
+</div>
+
+<div class="figure-card">
+
+<div class="figure-header">
+
+<div>
+
+<div class="figure-number">
+
+Figure 6
+
+</div>
+
+<div class="figure-title">
+
+Volcano Plot
+
+</div>
+
+</div>
+
+</div>
+
+<div class="figure-image">
+
+<img
+src="assets/native/Volcano.png">
+
+</div>
+
+<div class="figure-caption">
+
+Distribution of differentially expressed genes.
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MA + Heatmap -->
+
+<div class="figure-grid mt-48">
+
+<div class="figure-card">
+
+<div class="figure-header">
+
+<div>
+
+<div class="figure-number">
+
+Figure 7
+
+</div>
+
+<div class="figure-title">
+
+MA Plot
+
+</div>
+
+</div>
+
+</div>
+
+<div class="figure-image">
+
+<img
+src="assets/native/MA_Plot.png">
+
+</div>
+
+</div>
+
+<div class="figure-card">
+
+<div class="figure-header">
+
+<div>
+
+<div class="figure-number">
+
+Figure 8
+
+</div>
+
+<div class="figure-title">
+
+Expression Heatmap
+
+</div>
+
+</div>
+
+</div>
+
+<div class="figure-image">
+
+<img
+src="assets/native/Heatmap.png">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TOP GENES -->
+
+<div class="table-card mt-48">
+
+<div class="table-title">
+
+Top Differentially Expressed Genes
+
+</div>
+
+{{NATIVE_TOP_GENES}}
+
+</div>
+
+<!-- GENE SEARCH -->
+
+<div class="card mt-48">
+
+<h3>
+
+Gene Explorer
+
+</h3>
+
+<input
+
+class="table-search"
+
+placeholder="Search gene...">
+
+{{NATIVE_GENE_TABLE}}
+
+</div>
+
+<!-- INTERPRETATION -->
+
+<div class="interpretation mt-48">
+
+<div class="interpretation-title">
+
+Scientific Interpretation
+
+</div>
+
+<p>
+
+{{NATIVE_INTERPRETATION}}
+
+</p>
+
+</div>
+
+</section>

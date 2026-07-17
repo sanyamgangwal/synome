@@ -1,0 +1,237 @@
+/*==========================================================
+SYNOME REPORT V3
+
+Global Reset
+
+==========================================================*/
+
+/*----------------------------------------------------------
+BOX MODEL
+----------------------------------------------------------*/
+
+*,
+*::before,
+*::after{
+
+    margin:0;
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+/*----------------------------------------------------------
+ROOT
+----------------------------------------------------------*/
+
+html{
+
+    scroll-behavior:smooth;
+
+    font-size:16px;
+
+}
+
+/*----------------------------------------------------------
+BODY
+----------------------------------------------------------*/
+
+body{
+
+    background:var(--bg-primary);
+
+    color:var(--text-primary);
+
+    font-family:var(--font-family);
+
+    font-size:var(--font-body);
+
+    font-weight:var(--fw-regular);
+
+    line-height:1.7;
+
+    text-rendering:optimizeLegibility;
+
+    -webkit-font-smoothing:antialiased;
+
+    overflow-x:hidden;
+
+}
+
+/*----------------------------------------------------------
+IMAGES
+----------------------------------------------------------*/
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+    height:auto;
+
+    user-select:none;
+
+}
+
+/*----------------------------------------------------------
+BUTTONS
+----------------------------------------------------------*/
+
+button{
+
+    border:none;
+
+    outline:none;
+
+    background:none;
+
+    cursor:pointer;
+
+    font-family:inherit;
+
+}
+
+/*----------------------------------------------------------
+LINKS
+----------------------------------------------------------*/
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+/*----------------------------------------------------------
+LISTS
+----------------------------------------------------------*/
+
+ul,
+ol{
+
+    list-style:none;
+
+}
+
+/*----------------------------------------------------------
+TABLES
+----------------------------------------------------------*/
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+/*----------------------------------------------------------
+INPUTS
+----------------------------------------------------------*/
+
+input,
+textarea,
+select{
+
+    font:inherit;
+
+    border:none;
+
+    outline:none;
+
+}
+
+/*----------------------------------------------------------
+HEADINGS
+----------------------------------------------------------*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+
+    font-weight:var(--fw-bold);
+
+    line-height:1.2;
+
+}
+
+h1{
+
+    font-size:var(--font-h1);
+
+}
+
+h2{
+
+    font-size:var(--font-h2);
+
+}
+
+h3{
+
+    font-size:var(--font-h3);
+
+}
+
+h4{
+
+    font-size:var(--font-h4);
+
+}
+
+/*----------------------------------------------------------
+TEXT
+----------------------------------------------------------*/
+
+p{
+
+    color:var(--text-secondary);
+
+}
+
+/*----------------------------------------------------------
+SCROLLBAR
+----------------------------------------------------------*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:var(--bg-secondary);
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--border-secondary);
+
+    border-radius:999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--emerald);
+
+}
+
+/*----------------------------------------------------------
+SELECTION
+----------------------------------------------------------*/
+
+::selection{
+
+    background:var(--emerald);
+
+    color:black;
+
+}

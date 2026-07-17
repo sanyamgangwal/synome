@@ -4,11 +4,8 @@ import pandas as pd
 
 
 def generate_mapping_summary(
-
     mapping_stats_directory,
-
     output_csv,
-
 ):
     """
     Create a mapping summary table from
@@ -20,12 +17,12 @@ def generate_mapping_summary(
     """
 
     mapping_stats_directory = Path(
-
         mapping_stats_directory
-
     )
 
-    output_csv = Path(output_csv)
+    output_csv = Path(
+        output_csv
+    )
 
     if not mapping_stats_directory.exists():
 
@@ -71,23 +68,39 @@ def generate_mapping_summary(
 
         ) as f:
 
-            lines = f.readlines()
+            for line in f:
 
-        if len(lines) > 0:
+                line = line.strip()
 
-            total = int(
+                # Total reads
+                if "in total" in line:
 
-                lines[0].split()[0]
+                    total = int(
 
-            )
+                        line.split()[0]
 
-        if len(lines) > 4:
+                    )
 
-            mapped = int(
+                # Mapped reads
+                elif (
 
-                lines[4].split()[0]
+                    " mapped"
 
-            )
+                    in line
+
+                    and
+
+                    "mate"
+
+                    not in line
+
+                ):
+
+                    mapped = int(
+
+                        line.split()[0]
+
+                    )
 
         if (
 
@@ -99,15 +112,19 @@ def generate_mapping_summary(
 
         ):
 
+            print(
+
+                f"⚠ Could not parse: {stats_file.name}"
+
+            )
+
             continue
 
-        percentage = (
+        percentage = round(
 
-            mapped
+            (mapped / total) * 100,
 
-            / total
-
-            * 100
+            2,
 
         )
 
@@ -121,13 +138,7 @@ def generate_mapping_summary(
 
                 "Mapped Reads": mapped,
 
-                "Mapping Rate (%)": round(
-
-                    percentage,
-
-                    2,
-
-                ),
+                "Mapping Rate (%)": percentage,
 
             }
 
@@ -159,23 +170,11 @@ def generate_mapping_summary(
 
     print("=" * 60)
 
-    print(
+    print("Mapping summary generated.")
 
-        "Mapping summary generated."
+    print(f"Samples : {len(df)}")
 
-    )
-
-    print(
-
-        f"Samples : {len(df)}"
-
-    )
-
-    print(
-
-        f"Output  : {output_csv}"
-
-    )
+    print(f"Output  : {output_csv}")
 
     print("=" * 60)
 

@@ -1,0 +1,212 @@
+/*==========================================================
+SYNOME REPORT V3
+
+Design System
+Version : 3.0
+
+==========================================================*/
+
+:root {
+
+/*==========================================================
+COLORS
+==========================================================*/
+
+/* Background */
+
+--bg-primary: #0B0F14;
+--bg-secondary: #111722;
+--bg-surface: #171E2B;
+--bg-card: #1D2533;
+--bg-hover: #252F42;
+
+/* Borders */
+
+--border-primary: #2F3B4F;
+--border-secondary: #3D4B61;
+
+/* Text */
+
+--text-primary: #F5F7FA;
+--text-secondary: #B8C0CC;
+--text-muted: #7E8896;
+
+/* Accent Palette */
+
+--emerald: #3DDC97;
+--purple: #B28DFF;
+--amber: #FFC857;
+--coral: #FF6B6B;
+--cyan: #54D2D2;
+--lime: #A3E635;
+--pink: #F472B6;
+
+/* Status */
+
+--success: #22C55E;
+--warning: #F59E0B;
+--danger: #EF4444;
+--info: #38BDF8;
+
+/*==========================================================
+TYPOGRAPHY
+==========================================================*/
+
+--font-family:
+"Inter",
+system-ui,
+sans-serif;
+
+--font-hero: 60px;
+
+--font-h1: 42px;
+
+--font-h2: 34px;
+
+--font-h3: 28px;
+
+--font-h4: 22px;
+
+--font-body: 16px;
+
+--font-small: 14px;
+
+--font-tiny: 12px;
+
+/* Font Weight */
+
+--fw-light:300;
+
+--fw-regular:400;
+
+--fw-medium:500;
+
+--fw-semibold:600;
+
+--fw-bold:700;
+
+--fw-black:900;
+
+/*==========================================================
+SPACING
+==========================================================*/
+
+--space-2:2px;
+
+--space-4:4px;
+
+--space-8:8px;
+
+--space-12:12px;
+
+--space-16:16px;
+
+--space-20:20px;
+
+--space-24:24px;
+
+--space-32:32px;
+
+--space-40:40px;
+
+--space-48:48px;
+
+--space-56:56px;
+
+--space-64:64px;
+
+--space-72:72px;
+
+--space-80:80px;
+
+--space-96:96px;
+
+/*==========================================================
+BORDER RADIUS
+==========================================================*/
+
+--radius-xs:8px;
+
+--radius-sm:12px;
+
+--radius-md:18px;
+
+--radius-lg:24px;
+
+--radius-xl:32px;
+
+--radius-round:999px;
+
+/*==========================================================
+SHADOWS
+==========================================================*/
+
+--shadow-sm:
+
+0 4px 12px rgba(0,0,0,.20);
+
+--shadow-md:
+
+0 10px 30px rgba(0,0,0,.28);
+
+--shadow-lg:
+
+0 20px 50px rgba(0,0,0,.40);
+
+--shadow-card:
+
+0 15px 40px rgba(0,0,0,.30);
+
+/*==========================================================
+GLASS EFFECT
+==========================================================*/
+
+--glass-bg:
+
+rgba(255,255,255,.03);
+
+--glass-border:
+
+rgba(255,255,255,.06);
+
+--glass-blur:
+
+18px;
+
+/*==========================================================
+LAYOUT
+==========================================================*/
+
+--sidebar-width:320px;
+
+--container-width:1700px;
+
+--content-width:1450px;
+
+--section-gap:80px;
+
+/*==========================================================
+TRANSITIONS
+==========================================================*/
+
+--transition-fast:.15s;
+
+--transition-normal:.30s;
+
+--transition-slow:.50s;
+
+/*==========================================================
+Z INDEX
+==========================================================*/
+
+--z-sidebar:100;
+
+--z-navbar:200;
+
+--z-dropdown:500;
+
+--z-modal:900;
+
+--z-loader:9999;
+
+}

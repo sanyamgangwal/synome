@@ -1,0 +1,201 @@
+<section class="section">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2 class="section-title">
+
+                Executive Analysis
+
+            </h2>
+
+            <p class="section-subtitle">
+
+                Automatically generated overview of the completed RNA sequencing analysis.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="card hero-card glass">
+
+        <div class="badge">
+
+            Analysis Summary
+
+        </div>
+
+        <p class="page-description">
+
+            {{EXECUTIVE_SUMMARY}}
+
+        </p>
+
+    </div>
+
+    <div class="grid grid-4 mt-48">
+
+        <div class="card metric-card card-success">
+
+            <div class="card-title">
+
+                Samples
+
+            </div>
+
+            <div class="card-value">
+
+                {{TOTAL_SAMPLES}}
+
+            </div>
+
+            <div class="card-description">
+
+                RNA-seq samples analysed
+
+            </div>
+
+        </div>
+
+        <div class="card metric-card card-cyan">
+
+            <div class="card-title">
+
+                Genes
+
+            </div>
+
+            <div class="card-value">
+
+                {{TOTAL_GENES}}
+
+            </div>
+
+            <div class="card-description">
+
+                Detected transcripts
+
+            </div>
+
+        </div>
+
+        <div class="card metric-card card-purple">
+
+            <div class="card-title">
+
+                Mapping
+
+            </div>
+
+            <div class="card-value">
+
+                {{AVERAGE_MAPPING}}
+
+            </div>
+
+            <div class="card-description">
+
+                Average alignment rate
+
+            </div>
+
+        </div>
+
+        <div class="card metric-card card-amber">
+
+            <div class="card-title">
+
+                Runtime
+
+            </div>
+
+            <div class="card-value">
+
+                {{PIPELINE_RUNTIME}}
+
+            </div>
+
+            <div class="card-description">
+
+                Complete workflow
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="grid grid-3 mt-32">
+
+        <div class="card">
+
+            <div class="card-title">
+
+                Native edgeR
+
+            </div>
+
+            <div class="card-value">
+
+                {{NATIVE_SIGNIFICANT}}
+
+            </div>
+
+            <div class="card-description">
+
+                Significant genes
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-title">
+
+                Trinity edgeR
+
+            </div>
+
+            <div class="card-value">
+
+                {{TRINITY_SIGNIFICANT}}
+
+            </div>
+
+            <div class="card-description">
+
+                Significant genes
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-title">
+
+                Pipeline
+
+            </div>
+
+            <div class="card-value">
+
+                ✓
+
+            </div>
+
+            <div class="card-description">
+
+                Successfully completed
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

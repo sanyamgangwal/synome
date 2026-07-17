@@ -1,0 +1,384 @@
+/*==========================================================
+SYNOME REPORT V3
+
+Animations
+
+==========================================================*/
+
+/*----------------------------------------------------------
+FADE UP
+----------------------------------------------------------*/
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*----------------------------------------------------------
+FADE DOWN
+----------------------------------------------------------*/
+
+@keyframes fadeDown{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*----------------------------------------------------------
+FADE LEFT
+----------------------------------------------------------*/
+
+@keyframes fadeLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/*----------------------------------------------------------
+FADE RIGHT
+----------------------------------------------------------*/
+
+@keyframes fadeRight{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/*----------------------------------------------------------
+SCALE
+----------------------------------------------------------*/
+
+@keyframes scaleIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.92);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+/*----------------------------------------------------------
+FLOAT
+----------------------------------------------------------*/
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*----------------------------------------------------------
+GLOW
+----------------------------------------------------------*/
+
+@keyframes glow{
+
+    0%{
+
+        box-shadow:0 0 0 rgba(61,220,151,0);
+
+    }
+
+    50%{
+
+        box-shadow:0 0 25px rgba(61,220,151,.28);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 0 rgba(61,220,151,0);
+
+    }
+
+}
+
+/*----------------------------------------------------------
+SHIMMER
+----------------------------------------------------------*/
+
+@keyframes shimmer{
+
+    0%{
+
+        background-position:-600px 0;
+
+    }
+
+    100%{
+
+        background-position:600px 0;
+
+    }
+
+}
+
+/*----------------------------------------------------------
+PROGRESS BAR
+----------------------------------------------------------*/
+
+@keyframes progress{
+
+    from{
+
+        width:0;
+
+    }
+
+    to{
+
+        width:100%;
+
+    }
+
+}
+
+/*----------------------------------------------------------
+SPIN
+----------------------------------------------------------*/
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/*----------------------------------------------------------
+PULSE
+----------------------------------------------------------*/
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/*----------------------------------------------------------
+ANIMATION CLASSES
+----------------------------------------------------------*/
+
+.fade-up{
+
+    animation:fadeUp .8s ease both;
+
+}
+
+.fade-down{
+
+    animation:fadeDown .8s ease both;
+
+}
+
+.fade-left{
+
+    animation:fadeLeft .8s ease both;
+
+}
+
+.fade-right{
+
+    animation:fadeRight .8s ease both;
+
+}
+
+.scale-in{
+
+    animation:scaleIn .5s ease both;
+
+}
+
+.floating{
+
+    animation:floating 5s ease-in-out infinite;
+
+}
+
+.glow{
+
+    animation:glow 2.5s infinite;
+
+}
+
+.spin{
+
+    animation:spin 1.5s linear infinite;
+
+}
+
+.pulse{
+
+    animation:pulse 2s infinite;
+
+}
+
+/*----------------------------------------------------------
+HOVER EFFECTS
+----------------------------------------------------------*/
+
+.hover-lift{
+
+    transition:.3s;
+
+}
+
+.hover-lift:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.hover-grow{
+
+    transition:.3s;
+
+}
+
+.hover-grow:hover{
+
+    transform:scale(1.03);
+
+}
+
+.hover-glow:hover{
+
+    box-shadow:
+
+    0 20px 50px rgba(61,220,151,.22);
+
+}
+
+/*----------------------------------------------------------
+SCROLL REVEAL
+----------------------------------------------------------*/
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:
+
+        opacity .8s,
+
+        transform .8s;
+
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:none;
+
+}

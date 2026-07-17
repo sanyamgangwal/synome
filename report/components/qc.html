@@ -1,0 +1,277 @@
+<section
+class="section"
+id="qc">
+
+<div class="section-header">
+
+<div>
+
+<h2 class="section-title">
+
+Quality Control
+
+</h2>
+
+<p class="section-subtitle">
+
+Assessment of sequencing quality before and after preprocessing.
+
+</p>
+
+</div>
+
+</div>
+
+<!-- Summary -->
+
+<div class="card hero-card">
+
+<div class="badge">
+
+QC Summary
+
+</div>
+
+<p>
+
+{{QC_SUMMARY}}
+
+</p>
+
+</div>
+
+<!-- KPI -->
+
+<div class="grid grid-4 mt-48">
+
+<div class="card card-success">
+
+<div class="card-title">
+
+QC Score
+
+</div>
+
+<div class="card-value">
+
+{{QC_SCORE}}
+
+</div>
+
+<div class="card-description">
+
+Overall quality assessment
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Raw Reads
+
+</div>
+
+<div class="card-value">
+
+{{TOTAL_READS}}
+
+</div>
+
+<div class="card-description">
+
+Downloaded sequences
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Reads Retained
+
+</div>
+
+<div class="card-value">
+
+{{READS_RETAINED}}
+
+</div>
+
+<div class="card-description">
+
+After trimming
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-title">
+
+Adapter Removal
+
+</div>
+
+<div class="card-value">
+
+{{ADAPTER_REMOVAL}}
+
+</div>
+
+<div class="card-description">
+
+Contaminants removed
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FastQC -->
+
+<div class="figure-grid mt-48">
+
+<div class="figure-card">
+
+<div class="figure-header">
+
+<div>
+
+<div class="figure-number">
+
+Figure 1
+
+</div>
+
+<div class="figure-title">
+
+Raw Read Quality
+
+</div>
+
+</div>
+
+</div>
+
+<div class="figure-image">
+
+<img
+src="assets/qc/raw_fastqc.png"
+alt="Raw FastQC">
+
+</div>
+
+<div class="figure-caption">
+
+Quality profile before trimming.
+
+</div>
+
+</div>
+
+<div class="figure-card">
+
+<div class="figure-header">
+
+<div>
+
+<div class="figure-number">
+
+Figure 2
+
+</div>
+
+<div class="figure-title">
+
+Trimmed Read Quality
+
+</div>
+
+</div>
+
+</div>
+
+<div class="figure-image">
+
+<img
+src="assets/qc/trimmed_fastqc.png"
+alt="Trimmed FastQC">
+
+</div>
+
+<div class="figure-caption">
+
+Quality profile after trimming.
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MultiQC -->
+
+<div class="figure-card mt-48">
+
+<div class="figure-header">
+
+<div>
+
+<div class="figure-number">
+
+Figure 3
+
+</div>
+
+<div class="figure-title">
+
+MultiQC Summary
+
+</div>
+
+</div>
+
+</div>
+
+<div class="figure-image">
+
+<img
+src="assets/qc/multiqc_summary.png"
+alt="MultiQC">
+
+</div>
+
+<div class="figure-caption">
+
+Combined quality metrics across all samples.
+
+</div>
+
+</div>
+
+<!-- Interpretation -->
+
+<div class="card mt-48">
+
+<h3>
+
+Scientific Interpretation
+
+</h3>
+
+<p>
+
+{{QC_INTERPRETATION}}
+
+</p>
+
+</div>
+
+</section>
